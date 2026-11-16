@@ -32,6 +32,8 @@ fabricApi {
 
 dependencies {
 	clientCompileOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
+	// Also load Mod Menu in the dev client (npm run client) so the config screen can be opened and tested
+	clientRuntimeOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
