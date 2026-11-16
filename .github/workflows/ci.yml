@@ -1,9 +1,10 @@
 name: CI
 
-# Every push to main and every pull request: lint, run the game tests, build the jar.
+# Pull requests and branches other than main: lint, run the game tests, build the jar.
+# Pushes to main are handled (and released when needed) by release.yml.
 on:
   push:
-    branches: [main]
+    branches-ignore: [main]
   pull_request:
 
 permissions:

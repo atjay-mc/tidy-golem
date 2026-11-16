@@ -13,10 +13,6 @@
     "client:fresh": "node scripts/prepare-client.mjs --fresh && ./gradlew runClient",
     "server": "./gradlew runServer",
     "version": "grep '^version=' gradle.properties",
-    "release": "node scripts/release.mjs",
-    "release:dry": "node scripts/release.mjs --dry",
-    "release:patch": "node scripts/release.mjs patch",
-    "release:minor": "node scripts/release.mjs minor",
-    "release:major": "node scripts/release.mjs major"
+    "release:dry": "node scripts/release.mjs --dry"
   }
 }

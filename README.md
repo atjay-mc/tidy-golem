@@ -36,6 +36,12 @@ One mixin, `TransportItemsBetweenContainersMixin`, extends the vanilla check `ha
 Releases: write commits as `feat: ...`, `fix: ...`, `docs: ...` (`feat!:` for a breaking change). `npm run release:dry` shows the next version and changelog; `npm run release` (or `release:patch|minor|major`) bumps `gradle.properties`, updates `CHANGELOG.md`, commits and tags `vX.Y.Z`. Do not add co-author lines to commit messages.
 
 ## CI and releases (GitHub Actions)
-- `.github/workflows/ci.yml` runs on every push to `main` and every pull request: lint (`node scripts/lint.mjs` plus a strict Java compile), the game tests, and the build. The jar is kept as a workflow artifact.
-- `.github/workflows/release.yml` runs when you push a tag like `v1.2.0`: it builds the mod with the tag's version (`1.2.0+26.3`), runs lint and the game tests, and publishes a GitHub Release with the jar attached. The notes come from the matching `CHANGELOG.md` section.
-- Run `npm run lint` before pushing to see the same checks locally. To release: `npm run release` (bumps the version, updates the changelog, commits and tags), then `git push && git push --tags`.
+CI decides the version and publishes the release; you only write commit messages and push.
+- `.github/workflows/release.yml` runs on every push to `main`: lint (`node scripts/lint.mjs` plus a strict Java compile), the game tests, and the build (the jar is kept as a workflow artifact). Then it plans a release from the commit messages since the last tag:
+  - `feat!:` (or a `BREAKING CHANGE` line in the body) is a **major** release, `feat:` is **minor**, `fix:` / `perf:` / `revert:` is **patch**.
+  - `docs:`, `chore:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` alone make **no release**.
+  - If there is a release, CI bumps `gradle.properties`, writes the `CHANGELOG.md` entry, commits `chore(release): vX.Y.Z [skip ci]`, tags it, and publishes a GitHub Release with the jar attached (the Minecraft suffix, e.g. `+26.3`, stays in the file name).
+  - The first run, with no tag yet, releases the version already in `gradle.properties` (tag `v1.0.0`).
+- Force a bump: Actions > Release > Run workflow > choose `patch`, `minor` or `major`.
+- `.github/workflows/ci.yml` runs the same lint, tests and build on pull requests and on branches other than `main`.
+- Locally: `npm run lint` runs the lint checks, and `npm run release:dry` shows the version CI would release next.
