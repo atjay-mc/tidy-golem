@@ -7,21 +7,21 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 **Test world is always noon, time frozen.** A dev-only data pack (`src/dev`, loaded by `npm run client` / `runServer`, not in the released jar) runs `gamerule advance_time false` and `time set noon` whenever a world loads, so there is no night and no day cycle while testing. Use `/time set midnight` yourself if you need night (it resets to noon on the next world load).
 
 ## Real golem delivery (the tests only check the destination check)
-- [ ] Copper golem + a chest holding a bundle with oak logs + a source chest of oak logs: the golem delivers into the chest's normal slots, never into the bundle.
-- [ ] A golem carrying an item that is in neither the bundle nor the chest does not choose that chest.
-- [ ] Bundle only mode ON: a chest with a bundle (oak logs) and loose cobblestone accepts oak logs, refuses cobblestone; a chest without a bundle behaves like vanilla.
-- [ ] Vanilla mode ON: the same chests behave exactly like vanilla.
-- [ ] Barrels and placed shulker boxes as destinations (both switches are OFF by default, turn them ON in Mod Menu first; with them OFF golems ignore these containers): a golem carrying oak logs delivers into a barrel and into a placed shulker box that hold a bundle with oak logs; it ignores ones without a match; it picks up only from copper chests as in vanilla.
-- [ ] A shulker box and a barrel the golem delivers into close their lid again after the golem is done (the lid must not stay open).
-- [ ] A solid block above a barrel does not stop the golem (vanilla blocks chests that way); two golems at the same barrel do not get stuck.
-- [ ] Switching "Golems use barrels" / "Golems use shulker boxes" OFF in Mod Menu makes golems ignore them again (singleplayer, no restart).
+- [x] Copper golem + a chest holding a bundle with oak logs + a source chest of oak logs: the golem delivers into the chest's normal slots, never into the bundle.
+- [x] A golem carrying an item that is in neither the bundle nor the chest does not choose that chest.
+- [x] Bundle only mode ON: a chest with a bundle (oak logs) and loose cobblestone accepts oak logs, refuses cobblestone; a chest without a bundle behaves like vanilla.
+- [x] Vanilla mode ON: the same chests behave exactly like vanilla.
+- [x] Barrels and placed shulker boxes as destinations (both switches are OFF by default, turn them ON in Mod Menu first; with them OFF golems ignore these containers): a golem carrying oak logs delivers into a barrel and into a placed shulker box that hold a bundle with oak logs; it ignores ones without a match; it picks up only from copper chests as in vanilla.
+- [x] A shulker box and a barrel the golem delivers into close their lid again after the golem is done (the lid must not stay open).
+- [x] A solid block above a barrel does not stop the golem (vanilla blocks chests that way); two golems at the same barrel do not get stuck.
+- [x] Switching "Golems use barrels" / "Golems use shulker boxes" OFF in Mod Menu makes golems ignore them again (singleplayer, no restart).
 
 ## Mod Menu > Bundle References
-- [ ] Controls-style background; four rows (Vanilla mode, Bundle only mode, Golems use barrels, Golems use shulker boxes) with ON/OFF switches and Done. At GUI scale 5 nothing overlaps and no text leaves its row; the same after resizing the window.
-- [ ] Vanilla mode ON greys out the other three switches and dims their text; OFF re-enables them with their old values.
-- [ ] Changes apply immediately in singleplayer (no restart); the values are in `config/bundlerefs.json`.
-- [ ] Connected to another server: switches are read-only with the note.
+- [x] Controls-style background; four rows (Vanilla mode, Bundle only mode, Golems use barrels, Golems use shulker boxes) with ON/OFF switches and Done. At GUI scale 5 nothing overlaps and no text leaves its row; the same after resizing the window.
+- [x] Vanilla mode ON greys out the other three switches and dims their text; OFF re-enables them with their old values.
+- [x] Changes apply immediately in singleplayer (no restart); the values are in `config/bundlerefs.json`.
+- [x] Connected to another server: switches are read-only with the note.
 
 ## Other mods
-- [ ] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
-- [ ] Remove the mod: golems behave like vanilla, no errors.
+- [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
+- [x] Remove the mod: golems behave like vanilla, no errors.
