@@ -25,25 +25,25 @@ import net.minecraft.world.item.component.BundleContents;
  * container. Run with `./gradlew runGameTest`. The tests change the mod's config; it is reset after each one.
  */
 public class BundleRefsGameTests {
-	private static PathfinderMob golemCarrying(GameTestHelper helper, Item item) {
+	static PathfinderMob golemCarrying(GameTestHelper helper, Item item) {
 		PathfinderMob golem = helper.spawnWithNoFreeWill(EntityTypes.COPPER_GOLEM, new BlockPos(1, 1, 1));
 		golem.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item));
 		return golem;
 	}
 
-	private static ItemStack bundleOf(Item... items) {
+	static ItemStack bundleOf(Item... items) {
 		ItemStack bundle = new ItemStack(Items.BUNDLE);
 		bundle.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(java.util.Arrays.stream(items).map(ItemStackTemplate::new).toList()));
 		return bundle;
 	}
 
-	private static boolean accepts(PathfinderMob golem, Container container) throws Exception {
+	static boolean accepts(PathfinderMob golem, Container container) throws Exception {
 		Method m = TransportItemsBetweenContainers.class.getDeclaredMethod("hasItemMatchingHandItem", PathfinderMob.class, Container.class);
 		m.setAccessible(true);
 		return (boolean) m.invoke(null, golem, container);
 	}
 
-	private static Container chestWith(ItemStack... stacks) {
+	static Container chestWith(ItemStack... stacks) {
 		SimpleContainer c = new SimpleContainer(27);
 		for (ItemStack s : stacks) c.addItem(s);
 		return c;

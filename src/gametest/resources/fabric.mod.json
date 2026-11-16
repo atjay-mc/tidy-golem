@@ -5,7 +5,10 @@
 	"name": "Bundle References tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-gametest": ["dev.bundlerefs.test.BundleRefsGameTests"]
+		"fabric-gametest": [
+			"dev.bundlerefs.test.BundleRefsGameTests",
+			"dev.bundlerefs.test.BundleRefsMoreGameTests"
+		]
 	},
 	"depends": {
 		"bundlerefs": "*"
