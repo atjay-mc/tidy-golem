@@ -9,7 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers;
@@ -26,7 +26,7 @@ import net.minecraft.world.item.component.BundleContents;
  */
 public class BundleRefsGameTests {
 	private static PathfinderMob golemCarrying(GameTestHelper helper, Item item) {
-		PathfinderMob golem = helper.spawnWithNoFreeWill(EntityType.COPPER_GOLEM, new BlockPos(1, 1, 1));
+		PathfinderMob golem = helper.spawnWithNoFreeWill(EntityTypes.COPPER_GOLEM, new BlockPos(1, 1, 1));
 		golem.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(item));
 		return golem;
 	}
