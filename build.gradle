@@ -8,10 +8,25 @@ repositories {
 	maven { url = 'https://maven.terraformersmc.com/releases/' }
 }
 
+// Dev-only data pack mod (src/dev): loaded by runClient/runServer, never part of the released jar.
+// It sets the test world to noon and freezes the time.
+sourceSets {
+	dev
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		client {
+			runDir "run" // dev client files (saves, options.txt) live in ./run
+		}
+	}
+
 	mods {
+		"bundlerefs_dev" {
+			sourceSet sourceSets.dev
+		}
 		"bundlerefs" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
@@ -31,6 +46,8 @@ fabricApi {
 }
 
 dependencies {
+	// The dev data pack mod (src/dev) is added to the run classpath only; it is not part of the released jar.
+	runtimeOnly sourceSets.dev.output
 	clientCompileOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
 	// Also load Mod Menu in the dev client (npm run client) so the config screen can be opened and tested
 	clientRuntimeOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }

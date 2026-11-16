@@ -1,12 +1,14 @@
 {
   "name": "bundle-references",
   "private": true,
+  "author": "1atharvad",
   "description": "Task runner for the Bundle References Fabric mod (wraps Gradle and git release steps).",
   "scripts": {
     "build": "./gradlew build",
     "clean": "./gradlew clean",
     "test": "./gradlew runGameTest",
-    "client": "./gradlew runClient",
+    "client": "node scripts/prepare-client.mjs && ./gradlew runClient",
+    "client:fresh": "node scripts/prepare-client.mjs --fresh && ./gradlew runClient",
     "server": "./gradlew runServer",
     "version": "grep '^version=' gradle.properties",
     "release": "node scripts/release.mjs",

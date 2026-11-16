@@ -2,16 +2,23 @@
 
 What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu is loaded in the dev client).
 
+**GUI scale 5 is set automatically by `npm run client`** (it writes `guiScale:5` into `run/options.txt`; `npm run client:fresh` also deletes the dev worlds first). It is the narrowest layout, so overlaps show up first. If the window is too small, Minecraft lowers the scale to what fits. Resize the window while a screen is open.
+
+**Test world is always noon, time frozen.** A dev-only data pack (`src/dev`, loaded by `npm run client` / `runServer`, not in the released jar) runs `gamerule advance_time false` and `time set noon` whenever a world loads, so there is no night and no day cycle while testing. Use `/time set midnight` yourself if you need night (it resets to noon on the next world load).
+
 ## Real golem delivery (the tests only check the destination check)
 - [ ] Copper golem + a chest holding a bundle with oak logs + a source chest of oak logs: the golem delivers into the chest's normal slots, never into the bundle.
 - [ ] A golem carrying an item that is in neither the bundle nor the chest does not choose that chest.
 - [ ] Bundle only mode ON: a chest with a bundle (oak logs) and loose cobblestone accepts oak logs, refuses cobblestone; a chest without a bundle behaves like vanilla.
 - [ ] Vanilla mode ON: the same chests behave exactly like vanilla.
-- [ ] Bundle in a barrel and in a shulker box inside the chest (with "Bundles in shulker boxes" on).
+- [ ] Barrels and placed shulker boxes as destinations (both switches are OFF by default, turn them ON in Mod Menu first; with them OFF golems ignore these containers): a golem carrying oak logs delivers into a barrel and into a placed shulker box that hold a bundle with oak logs; it ignores ones without a match; it picks up only from copper chests as in vanilla.
+- [ ] A shulker box and a barrel the golem delivers into close their lid again after the golem is done (the lid must not stay open).
+- [ ] A solid block above a barrel does not stop the golem (vanilla blocks chests that way); two golems at the same barrel do not get stuck.
+- [ ] Switching "Golems use barrels" / "Golems use shulker boxes" OFF in Mod Menu makes golems ignore them again (singleplayer, no restart).
 
 ## Mod Menu > Bundle References
-- [ ] Controls-style background; three rows (Vanilla mode, Bundle only mode, Bundles in shulker boxes) with ON/OFF switches and Done.
-- [ ] Vanilla mode ON greys out the other two switches and dims their text; OFF re-enables them with their old values.
+- [ ] Controls-style background; four rows (Vanilla mode, Bundle only mode, Golems use barrels, Golems use shulker boxes) with ON/OFF switches and Done. At GUI scale 5 nothing overlaps and no text leaves its row; the same after resizing the window.
+- [ ] Vanilla mode ON greys out the other three switches and dims their text; OFF re-enables them with their old values.
 - [ ] Changes apply immediately in singleplayer (no restart); the values are in `config/bundlerefs.json`.
 - [ ] Connected to another server: switches are read-only with the note.
 

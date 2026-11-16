@@ -1,0 +1,8 @@
+{
+	"schemaVersion": 1,
+	"id": "bundlerefs_dev",
+	"version": "1.0.0",
+	"name": "Bundle References dev tools",
+	"description": "Dev-only: sets the test world to noon and freezes the time.",
+	"environment": "*"
+}
