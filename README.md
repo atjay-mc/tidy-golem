@@ -34,3 +34,8 @@ One mixin, `TransportItemsBetweenContainersMixin`, extends the vanilla check `ha
 ## Dev scripts (npm)
 `npm run build` / `test` / `client` / `server` wrap Gradle (`./gradlew build`, `runGameTest`, `runClient`, `runServer`). `test` runs the headless game tests in `src/gametest`, no Minecraft account needed.
 Releases: write commits as `feat: ...`, `fix: ...`, `docs: ...` (`feat!:` for a breaking change). `npm run release:dry` shows the next version and changelog; `npm run release` (or `release:patch|minor|major`) bumps `gradle.properties`, updates `CHANGELOG.md`, commits and tags `vX.Y.Z`. Do not add co-author lines to commit messages.
+
+## CI and releases (GitHub Actions)
+- `.github/workflows/ci.yml` runs on every push to `main` and every pull request: lint (`node scripts/lint.mjs` plus a strict Java compile), the game tests, and the build. The jar is kept as a workflow artifact.
+- `.github/workflows/release.yml` runs when you push a tag like `v1.2.0`: it builds the mod with the tag's version (`1.2.0+26.3`), runs lint and the game tests, and publishes a GitHub Release with the jar attached. The notes come from the matching `CHANGELOG.md` section.
+- Run `npm run lint` before pushing to see the same checks locally. To release: `npm run release` (bumps the version, updates the changelog, commits and tags), then `git push && git push --tags`.

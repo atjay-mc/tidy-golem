@@ -66,6 +66,9 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+	// Lint: warnings are shown on every build; `-PlintStrict` (npm run lint, CI) makes them errors.
+	it.options.compilerArgs += ['-Xlint:all,-processing,-serial,-this-escape']
+	if (project.hasProperty('lintStrict')) it.options.compilerArgs += ['-Werror']
 }
 
 java {
