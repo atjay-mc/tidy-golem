@@ -1,0 +1,31 @@
+# Bundle References
+
+Fabric mod (Minecraft 26.3, Fabric Loader 0.19.5+, Fabric API 0.165.0+26.3, Java 25). Server-side logic; also works in singleplayer. Adds no blocks or items.
+
+A bundle inside a container acts as a reference for copper golems: every item type inside the bundle counts as present in that container, in addition to its normal items. The golem still deposits only into the container's normal slots, never into the bundle. Only bundles directly in the container count by default. Matching is by item type, like vanilla.
+
+## Build
+```
+./gradlew build
+```
+Jar: `build/libs/bundlerefs-1.1.0+26.3.jar` (ignore the `-sources` jar). Drop it into `mods/` (server, or the client for singleplayer).
+`gradle.properties` pins `org.gradle.java.home` to a local JDK 25; change it to your own (or remove it if JAVA_HOME is already 25).
+
+## Config (Mod Menu > Bundle References, or `config/bundlerefs.json`)
+- **Vanilla mode** (`"vanillaMode": true`, default off): soft-disables the mod, so copper golems behave exactly like vanilla. The two options below are greyed out in Mod Menu and ignored while it is on.
+- **Bundle only mode** (`"mode": "strict"`): a container holding a non-empty bundle accepts ONLY the item types in the bundle and ignores its loose items; containers without a bundle behave like vanilla. Off (`"mode": "add"`, default): bundle items count in addition to the container's items.
+- **Bundles in shulker boxes** (`"bundlesInShulkers": true`): also counts bundles inside shulker boxes that sit in the container (default off).
+
+Mod Menu changes are saved to the file and apply immediately in singleplayer. On a dedicated server, edit that server's `config/bundlerefs.json` (the Mod Menu switches are read-only when connected to a server, and the file is read at startup). Mod Menu is optional; the mod works without it.
+
+## How it works
+One mixin, `TransportItemsBetweenContainersMixin`, extends the vanilla check `hasItemMatchingHandItem` (used when the golem arrives with an item): if vanilla finds no match, bundles directly in the container are searched for the carried item type. It never touches the put-down code. Nothing is registered, so removing the mod is safe, and it does not depend on any hopper or inventory internals, so it is independent of Lithium.
+
+## Manual test checklist
+1. [ ] Golem carrying oak logs delivers them to a chest holding a bundle that contains an oak log (the logs go into the chest's normal slots, not the bundle).
+2. [ ] Golem does not use that chest for items that are in neither the bundle nor the chest.
+3. [ ] A chest with both a bundle and loose items accepts matches from either.
+4. [ ] A bundle inside a shulker box in a chest is ignored (default config); counted with `bundlesInShulkers: true`.
+5. [ ] Same results with Lithium installed (also try with Easy Shulker Boxes and Bundle Upgrade).
+6. [ ] Bundle only mode ON (toggle it in Mod Menu, no restart needed in singleplayer): chest with a bundle (oak log) and loose cobblestone: oak logs delivered, cobblestone refused. A chest with no bundle still behaves like vanilla.
+7. [ ] Bundle Upgrade: an enlarged bundle's contents all count (it uses vanilla `bundle_contents`).

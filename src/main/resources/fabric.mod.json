@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "bundlerefs",
+	"version": "${version}",
+	"name": "Bundle References",
+	"description": "Copper golems treat the items inside a bundle in a container as present in that container, so a bundle works as a sorting reference. Server-side logic, no new blocks or items.",
+	"authors": ["Atharva"],
+	"license": "MIT",
+	"icon": "assets/bundlerefs/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.bundlerefs.BundleRefs"],
+		"modmenu": ["dev.bundlerefs.client.BundleRefsModMenu"]
+	},
+	"mixins": ["bundlerefs.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.165.0"
+	}
+}
