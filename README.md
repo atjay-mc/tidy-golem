@@ -8,8 +8,8 @@ A bundle inside a container acts as a reference for copper golems: every item ty
 ```
 ./gradlew build
 ```
-Jar: `build/libs/bundlerefs-1.1.0+26.3.jar` (ignore the `-sources` jar). Drop it into `mods/` (server, or the client for singleplayer).
-`gradle.properties` pins `org.gradle.java.home` to a local JDK 25; change it to your own (or remove it if JAVA_HOME is already 25).
+Jar: `build/libs/bundlerefs-1.0.0+26.3.jar` (ignore the `-sources` jar). Drop it into `mods/` (server, or the client for singleplayer).
+Gradle must run on Java 25. Set `JAVA_HOME` to a JDK 25, or put `org.gradle.java.home=/path/to/jdk-25` in your own `~/.gradle/gradle.properties` (the repo contains no personal paths).
 
 ## Config (Mod Menu > Bundle References, or `config/bundlerefs.json`)
 - **Vanilla mode** (`"vanillaMode": true`, default off): soft-disables the mod, so copper golems behave exactly like vanilla. The options below are greyed out in Mod Menu and ignored while it is on.
