@@ -19,6 +19,17 @@ loom {
 	}
 }
 
+// Headless game tests: `./gradlew runGametest` starts a test server, runs the @GameTest methods in src/gametest and exits.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "bundlerefs_test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
 dependencies {
 	clientCompileOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

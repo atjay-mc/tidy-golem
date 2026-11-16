@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "bundlerefs_test",
+	"version": "1.0.0",
+	"name": "Bundle References tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["dev.bundlerefs.test.BundleRefsGameTests"]
+	},
+	"depends": {
+		"bundlerefs": "*"
+	}
+}
