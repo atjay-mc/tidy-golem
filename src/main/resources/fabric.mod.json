@@ -3,9 +3,14 @@
 	"id": "bundlerefs",
 	"version": "${version}",
 	"name": "Bundle References",
-	"description": "Copper golems treat the items inside a bundle in a container as present in that container, so a bundle works as a sorting reference. Server-side logic, no new blocks or items.",
+	"description": "Copper golems treat the items inside a bundle in a container as already there, so a bundle works as a sorting label for a chest. Optional: golems can deliver into barrels and shulker boxes. Adds no blocks or items.",
 	"authors": ["1atharvad"],
 	"license": "MIT",
+	"contact": {
+		"homepage": "https://github.com/adjay-mc/bundle-references",
+		"sources": "https://github.com/adjay-mc/bundle-references",
+		"issues": "https://github.com/adjay-mc/bundle-references/issues"
+	},
 	"icon": "assets/bundlerefs/icon.png",
 	"environment": "*",
 	"entrypoints": {
