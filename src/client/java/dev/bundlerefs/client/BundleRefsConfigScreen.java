@@ -11,22 +11,22 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
-/** Mod Menu settings: golem strictness and bundles in shulker boxes. Same look as the vanilla Controls screen. */
+/** Mod Menu settings: vanilla mode, bundle only mode, and golems using barrels / shulker boxes. Same look as the vanilla Controls screen. */
 public class BundleRefsConfigScreen extends Screen {
 	private static final Identifier LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/menu_list_background.png");
 	private static final Identifier INWORLD_LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
 	private static final int LABEL = 0xFFFFFFFF, DETAIL = 0xFFB0B0B0, WARN = 0xFFFFAA55;
-	private static final int LINE = 10, HEADER = 32, FOOTER = 36, BUTTON_H = 20, SWITCH_W = 44, GAP = 14;
-	private static final String[] OPTIONS = {"vanilla", "strict", "shulkers"};
+	private static final int LINE = 10, HEADER = 32, FOOTER = 36, BUTTON_H = 20, SWITCH_W = 44, GAP = 8;
+	private static final String[] OPTIONS = {"vanilla", "strict", "barrels", "shulkers"};
 
 	private final Screen parent;
-	/** Vanilla mode, bundle only mode, bundles in shulkers. While vanilla mode is on the other two are disabled. */
-	private final boolean[] on = {BundleRefsConfig.vanilla(), BundleRefsConfig.strict(), BundleRefsConfig.bundlesInShulkers()};
-	private final Button[] toggles = new Button[3];
+	/** Vanilla mode, bundle only mode, golems use barrels, golems use shulker boxes. While vanilla mode is on the other three are disabled. */
+	private final boolean[] on = {BundleRefsConfig.vanilla(), BundleRefsConfig.strict(), BundleRefsConfig.barrels(), BundleRefsConfig.shulkerBoxes()};
+	private final Button[] toggles = new Button[4];
 	/** On someone else's server the server's own file decides, so the switches are read-only here. */
 	private boolean remote;
 	private int x, w, textW;
-	private final int[] rowY = new int[3];
+	private final int[] rowY = new int[4];
 	private int noteY;
 
 	public BundleRefsConfigScreen(Screen parent) {
@@ -41,7 +41,7 @@ public class BundleRefsConfigScreen extends Screen {
 		x = (width - w) / 2;
 		textW = w - SWITCH_W - 12;
 		int y = HEADER + 12;
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < 4; i++) {
 			rowY[i] = y;
 			int lines = font.split(Component.translatable("bundlerefs.config." + OPTIONS[i] + ".desc"), textW).size();
 			y += Math.max(BUTTON_H, 12 + lines * LINE) + GAP;
@@ -58,11 +58,10 @@ public class BundleRefsConfigScreen extends Screen {
 			.bounds(width / 2 - 100, height - FOOTER + (FOOTER - BUTTON_H) / 2, 200, BUTTON_H).build());
 	}
 
-	/** Read-only on a remote server; with vanilla mode on, the two feature switches are greyed out (they would do nothing). */
+	/** Read-only on a remote server; with vanilla mode on, the three feature switches are greyed out (they would do nothing). */
 	private void refreshActive() {
 		toggles[0].active = !remote;
-		toggles[1].active = !remote && !on[0];
-		toggles[2].active = !remote && !on[0];
+		for (int i = 1; i < 4; i++) toggles[i].active = !remote && !on[0];
 	}
 
 	private Component label(int option) {
@@ -94,7 +93,7 @@ public class BundleRefsConfigScreen extends Screen {
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		super.extractRenderState(g, mouseX, mouseY, a);
 		g.centeredText(font, title, width / 2, (HEADER - 8) / 2, LABEL);
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < 4; i++) {
 			boolean dimmed = i > 0 && on[0]; // disabled by vanilla mode
 			g.text(font, Component.translatable("bundlerefs.config." + OPTIONS[i] + ".name"), x, rowY[i] + 1, dimmed ? DETAIL : LABEL);
 			wrapped(g, Component.translatable("bundlerefs.config." + OPTIONS[i] + ".desc"), x, rowY[i] + 12, textW, dimmed ? 0xFF707070 : DETAIL);
@@ -109,6 +108,6 @@ public class BundleRefsConfigScreen extends Screen {
 
 	@Override
 	public void removed() {
-		if (!remote) BundleRefsConfig.set(on[0], on[1], on[2]);
+		if (!remote) BundleRefsConfig.set(on[0], on[1], on[2], on[3]);
 	}
 }

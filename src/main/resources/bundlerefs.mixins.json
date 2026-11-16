@@ -3,7 +3,9 @@
 	"package": "dev.bundlerefs.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"TransportItemsBetweenContainersMixin"
+		"TransportItemsBetweenContainersMixin",
+		"GolemContainerTargetsMixin",
+		"ShulkerBoxOpenersMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }

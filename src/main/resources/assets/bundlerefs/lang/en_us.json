@@ -1,11 +1,13 @@
 {
 	"bundlerefs.config.title": "Bundle References",
 	"bundlerefs.config.vanilla.name": "Vanilla mode",
-	"bundlerefs.config.vanilla.desc": "Turns the mod's features off: copper golems behave exactly like vanilla. The two options below are disabled while this is on.",
+	"bundlerefs.config.vanilla.desc": "Turns the mod off: copper golems behave exactly like vanilla. The options below are disabled while this is on.",
 	"bundlerefs.config.strict.name": "Bundle only mode",
-	"bundlerefs.config.strict.desc": "If a chest holds a bundle, copper golems only put in items listed in that bundle and ignore the chest's other items. Chests without a bundle work as normal.",
-	"bundlerefs.config.shulkers.name": "Bundles in shulker boxes",
-	"bundlerefs.config.shulkers.desc": "Also read bundles stored inside shulker boxes that sit in the chest.",
+	"bundlerefs.config.strict.desc": "A container with a bundle only takes the items listed in that bundle and ignores its other items.",
+	"bundlerefs.config.barrels.name": "Golems use barrels",
+	"bundlerefs.config.barrels.desc": "Golems can deliver into barrels (vanilla: chests only).",
+	"bundlerefs.config.shulkers.name": "Golems use shulker boxes",
+	"bundlerefs.config.shulkers.desc": "Golems can deliver into placed shulker boxes.",
 	"bundlerefs.config.on": "ON",
 	"bundlerefs.config.off": "OFF",
 	"bundlerefs.config.remote": "Connected to a server: its own config file decides, so these are read-only here."

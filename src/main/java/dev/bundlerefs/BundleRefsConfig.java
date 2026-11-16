@@ -8,15 +8,16 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * config/bundlerefs.json (also editable in Mod Menu):
- *  - "vanillaMode": false (default). If true the mod does nothing (the two options below are ignored).
+ *  - "vanillaMode": false (default). If true the mod does nothing: golems behave exactly like vanilla.
  *  - "mode": "add" (default) bundle items count in addition to the container's items;
  *            "strict" a container holding a non-empty bundle accepts ONLY what the bundle lists (allow-list).
- *  - "bundlesInShulkers": false (default). If true, bundles inside shulker boxes that sit in the container count too.
+ *  - "golemsUseBarrels": false (default). Golems can deliver into barrels (vanilla: chests and trapped chests only).
+ *  - "golemsUseShulkerBoxes": false (default). Golems can deliver into placed shulker boxes.
  * Changes made in Mod Menu apply immediately to a singleplayer world; on a dedicated server the server's file decides.
  */
 public final class BundleRefsConfig {
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("bundlerefs.json");
-	private static volatile boolean vanilla, strict, bundlesInShulkers;
+	private static volatile boolean vanilla, strict, barrels, shulkerBoxes;
 
 	static {
 		try {
@@ -24,7 +25,8 @@ public final class BundleRefsConfig {
 				JsonObject o = JsonParser.parseString(Files.readString(FILE)).getAsJsonObject();
 				vanilla = o.has("vanillaMode") && o.get("vanillaMode").getAsBoolean();
 				strict = o.has("mode") && o.get("mode").getAsString().equalsIgnoreCase("strict");
-				bundlesInShulkers = o.has("bundlesInShulkers") && o.get("bundlesInShulkers").getAsBoolean();
+				barrels = o.has("golemsUseBarrels") && o.get("golemsUseBarrels").getAsBoolean();
+				shulkerBoxes = o.has("golemsUseShulkerBoxes") && o.get("golemsUseShulkerBoxes").getAsBoolean();
 			} else {
 				save();
 			}
@@ -38,12 +40,14 @@ public final class BundleRefsConfig {
 	/** Vanilla mode: the mod is soft-disabled and golems behave exactly like vanilla. */
 	public static boolean vanilla() { return vanilla; }
 	public static boolean strict() { return strict; }
-	public static boolean bundlesInShulkers() { return bundlesInShulkers; }
+	public static boolean barrels() { return barrels; }
+	public static boolean shulkerBoxes() { return shulkerBoxes; }
 
-	public static void set(boolean vanillaMode, boolean strictMode, boolean inShulkers) {
+	public static void set(boolean vanillaMode, boolean strictMode, boolean useBarrels, boolean useShulkerBoxes) {
 		vanilla = vanillaMode;
 		strict = strictMode;
-		bundlesInShulkers = inShulkers;
+		barrels = useBarrels;
+		shulkerBoxes = useShulkerBoxes;
 		save();
 	}
 
@@ -52,7 +56,8 @@ public final class BundleRefsConfig {
 			JsonObject o = new JsonObject();
 			o.addProperty("vanillaMode", vanilla);
 			o.addProperty("mode", strict ? "strict" : "add");
-			o.addProperty("bundlesInShulkers", bundlesInShulkers);
+			o.addProperty("golemsUseBarrels", barrels);
+			o.addProperty("golemsUseShulkerBoxes", shulkerBoxes);
 			Files.writeString(FILE, o.toString());
 		} catch (Exception ignored) {}
 	}
