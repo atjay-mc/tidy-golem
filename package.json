@@ -5,7 +5,7 @@
   "scripts": {
     "build": "./gradlew build",
     "clean": "./gradlew clean",
-    "test": "./gradlew runGametest",
+    "test": "./gradlew runGameTest",
     "client": "./gradlew runClient",
     "server": "./gradlew runServer",
     "version": "grep '^version=' gradle.properties",

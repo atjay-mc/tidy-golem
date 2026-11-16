@@ -19,7 +19,7 @@ loom {
 	}
 }
 
-// Headless game tests: `./gradlew runGametest` starts a test server, runs the @GameTest methods in src/gametest and exits.
+// Headless game tests: `./gradlew runGameTest` starts a test server, runs the @GameTest methods in src/gametest and exits.
 fabricApi {
 	configureTests {
 		createSourceSet = true

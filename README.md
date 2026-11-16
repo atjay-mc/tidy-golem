@@ -31,5 +31,5 @@ One mixin, `TransportItemsBetweenContainersMixin`, extends the vanilla check `ha
 7. [ ] Bundle Upgrade: an enlarged bundle's contents all count (it uses vanilla `bundle_contents`).
 
 ## Dev scripts (npm)
-`npm run build` / `test` / `client` / `server` wrap Gradle (`./gradlew build`, `runGametest`, `runClient`, `runServer`). `test` runs the headless game tests in `src/gametest`, no Minecraft account needed.
+`npm run build` / `test` / `client` / `server` wrap Gradle (`./gradlew build`, `runGameTest`, `runClient`, `runServer`). `test` runs the headless game tests in `src/gametest`, no Minecraft account needed.
 Releases: write commits as `feat: ...`, `fix: ...`, `docs: ...` (`feat!:` for a breaking change). `npm run release:dry` shows the next version and changelog; `npm run release` (or `release:patch|minor|major`) bumps `gradle.properties`, updates `CHANGELOG.md`, commits and tags `vX.Y.Z`. Do not add co-author lines to commit messages.

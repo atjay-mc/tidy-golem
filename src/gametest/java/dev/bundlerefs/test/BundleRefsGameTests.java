@@ -22,7 +22,7 @@ import net.minecraft.world.item.component.BundleContents;
 /**
  * Tests the copper golem destination check ("does this container already hold what I carry?") that Bundle References
  * extends. The check is a private vanilla method, so it is called by reflection with a real copper golem and a plain
- * container. Run with `./gradlew runGametest`. The tests change the mod's config; it is reset after each one.
+ * container. Run with `./gradlew runGameTest`. The tests change the mod's config; it is reset after each one.
  */
 public class BundleRefsGameTests {
 	private static PathfinderMob golemCarrying(GameTestHelper helper, Item item) {
