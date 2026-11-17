@@ -42,7 +42,7 @@ Changes in Mod Menu apply immediately in singleplayer. On a dedicated server, ed
 ## Good to know
 - Works with Bundle Upgrade (bigger bundles: everything inside counts) and Lithium.
 - A bundle inside a shulker box inside a chest is **not** read: only bundles lying directly in the container count.
-- Works nicely with [Pinned Slots](https://github.com/adjay-mc/pinned-slots).
+- Works nicely with [Slot Control](https://github.com/adjay-mc/slot-control).
 
 ## Removing the mod
 Safe at any time. Nothing is added to your world, so golems just go back to vanilla behaviour.

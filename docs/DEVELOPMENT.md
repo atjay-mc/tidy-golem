@@ -14,7 +14,7 @@ Notes for people who build, test or change the mod. Players want the [README](..
 | `test` | `./gradlew runGameTest`: headless game tests in `src/gametest` |
 | `lint` | `node scripts/lint.mjs` plus a strict Java compile (`-PlintStrict`) |
 | `lint:fast` | only the JSON / metadata checks |
-| `client` | sets GUI scale 5 in `run/options.txt`, then `./gradlew runClient` (Mod Menu is loaded; the world is always noon, time frozen, from the dev-only data pack in `src/dev`) |
+| `client` | `./gradlew runClient` (Mod Menu is loaded; the shared dev-only `dev_util` mod (the `../dev_util` folder) starts the client at GUI scale 5 and makes the world always noon with time frozen) |
 | `client:fresh` | the same, after deleting the dev worlds in `run/saves` |
 | `server` | `./gradlew runServer` |
 | `release:dry` | shows the version CI would release next |

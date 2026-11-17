@@ -2,9 +2,9 @@
 
 What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu is loaded in the dev client).
 
-**GUI scale 5 is set automatically by `npm run client`** (it writes `guiScale:5` into `run/options.txt`; `npm run client:fresh` also deletes the dev worlds first). It is the narrowest layout, so overlaps show up first. If the window is too small, Minecraft lowers the scale to what fits. Resize the window while a screen is open.
+**GUI scale 5 is set automatically in the dev client** by the shared dev-only `dev_util` mod (the `../dev_util` folder) (`npm run client:fresh` also deletes the dev worlds first). It is the narrowest layout, so overlaps show up first. If the window is too small, Minecraft lowers the scale to what fits. Resize the window while a screen is open.
 
-**Test world is always noon, time frozen.** A dev-only data pack (`src/dev`, loaded by `npm run client` / `runServer`, not in the released jar) runs `gamerule advance_time false` and `time set noon` whenever a world loads, so there is no night and no day cycle while testing. Use `/time set midnight` yourself if you need night (it resets to noon on the next world load).
+**Test world is always noon, time frozen.** A data pack in the shared dev-only `dev_util` mod (the `../dev_util` folder, loaded by `npm run client` / `runServer`, not in the released jar) runs `gamerule advance_time false` and `time set noon` whenever a world loads, so there is no night and no day cycle while testing. Use `/time set midnight` yourself if you need night (it resets to noon on the next world load).
 
 ## Real golem delivery (the tests only check the destination check)
 - [x] Copper golem + a chest holding a bundle with oak logs + a source chest of oak logs: the golem delivers into the chest's normal slots, never into the bundle.

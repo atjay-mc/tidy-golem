@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Prepares the dev client's run folder before `./gradlew runClient`: GUI scale 5 (so layout problems show up first)
-// and no accessibility onboarding screen. Other options in run/options.txt are left alone.
+// Prepares the dev client's run folder before `./gradlew runClient`: no accessibility onboarding screen. (GUI scale 5 is set by the shared dev_util mod, ../dev_util.) Other options in run/options.txt are left alone.
 //   node scripts/prepare-client.mjs           keep the existing worlds in run/saves
 //   node scripts/prepare-client.mjs --fresh   delete run/saves first, so you start with no worlds
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -13,7 +12,7 @@ if (process.argv.includes('--fresh')) {
 }
 
 const file = `${dir}/options.txt`;
-const wanted = { guiScale: '5', onboardAccessibility: 'false' };
+const wanted = { onboardAccessibility: 'false' };
 const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean) : [];
 for (const [key, value] of Object.entries(wanted)) {
   const i = lines.findIndex((l) => l.startsWith(`${key}:`));
