@@ -25,3 +25,15 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 ## Other mods
 - [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
 - [x] Remove the mod: golems behave like vanilla, no errors.
+
+## Minecraft 26.4 (snapshot 9)
+
+Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen was reworked for the new GUI API and Mod Menu is now `22.0.0-alpha.7`.
+
+- [x] Mod Menu > Bundle References opens: background, header and footer separators, four rows with ON/OFF switches and Done. At GUI scale 5 nothing overlaps, and the same after resizing the window.
+- [x] Vanilla mode ON greys out the other three switches; OFF re-enables them. Changes apply immediately in singleplayer and are saved in `config/bundlerefs.json`. Connected to another server, the switches are read-only with the note.
+- [x] Golem delivery: into a chest with a bundle (never into the bundle), Bundle only mode, Vanilla mode, and a golem carrying an unrelated item does not choose that chest.
+- [x] Barrels and placed shulker boxes as destinations (switches ON): delivery works, lids close again afterwards, and a block above a barrel does not stop the golem.
+- [x] Copper chests as pick-up sources still work, and a golem picks up only from copper chests as in vanilla.
+- [x] Switching "Golems use barrels" / "Golems use shulker boxes" OFF makes golems ignore them again, with no restart.
+- [x] No mixin errors in the log at startup or while golems work.

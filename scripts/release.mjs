@@ -36,7 +36,7 @@ if (!dry && !ci && git('status', '--porcelain')) {
 }
 
 let lastTag = '';
-try { lastTag = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'); } catch { /* no tag yet */ }
+try { lastTag = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', '--exclude', 'v*-*'); } catch { /* no tag yet */ }
 const head = git('rev-parse', 'HEAD');
 
 // 1) first release: publish the version that is already in gradle.properties
