@@ -3,6 +3,18 @@
   "private": true,
   "author": "1atharvad",
   "description": "Task runner for the Bundle References Fabric mod (wraps Gradle and git release steps).",
+  "homepage": "https://github.com/adjay-mc/bundle-references#readme",
+  "bugs": {
+    "url": "https://github.com/adjay-mc/bundle-references/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adjay-mc/bundle-references.git"
+  },
+  "license": "MIT",
+  "directories": {
+    "doc": "docs"
+  },
   "scripts": {
     "build": "./gradlew build",
     "lint": "node scripts/lint.mjs && ./gradlew compileJava compileClientJava compileGametestJava compileDevJava -PlintStrict",
