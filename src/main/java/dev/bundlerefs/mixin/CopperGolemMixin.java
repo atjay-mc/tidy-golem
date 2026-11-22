@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Golem memory storage: item type -> the container it belongs in, plus item type -> the overflow chest it goes to.
  * Saved in the golem's own data under "bundlerefs_memory" and "bundlerefs_overflow" (an unreadable or unknown entry just
- * means the golem starts with that part empty), and a player who sneaks and right-clicks with an empty hand clears both. All behaviour that uses the memory is in
+ * means the golem starts with that part empty), and a player who sneaks and right-clicks with both hands empty clears both. All behaviour that uses the memory is in
  * {@link TransportItemsMemoryMixin}.
  */
 @Mixin(CopperGolem.class)
@@ -58,7 +58,7 @@ public abstract class CopperGolemMixin implements GolemMemory {
 	}
 
 	/**
-	 * Sneak + empty hand clears the memory. It is handled here on both sides so vanilla's "take the held item" does not
+	 * Sneak + both hands empty clears the memory. It is handled here on both sides so vanilla's "take the held item" does not
 	 * run for that click (un-sneak to take the item). Off in vanilla mode or with golem memory switched off.
 	 */
 	@Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)

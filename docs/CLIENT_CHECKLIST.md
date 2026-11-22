@@ -27,7 +27,7 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 - [x] Refresh: with that setup, place a chest with a bundle listing dirt and run `/bundlerefs golem refresh` (and with a radius). On its next dirt trip the golem checks the chests again, finds the new labelled chest and goes there from then on. Homes it already had are unchanged. Golems outside the radius keep their overflow chests.
 - [x] `/bundlerefs golem clear` and sneak + right-click also forget the overflow chests.
 - [x] Memory survives leaving and rejoining the world.
-- [x] Sneak + right-click a golem with an empty hand clears its memory (action-bar message); the golem walks the normal search again. Un-sneaked click still takes the carried item.
+- [x] Sneak + right-click a golem with both hands empty clears its memory (action-bar message); the golem walks the normal search again. Un-sneaked click still takes the carried item.
 - [x] Sneak + right-click a golem while holding an item (for example a stick) in either hand does NOT clear its memory; only with both hands empty.
 - [x] `/bundlerefs golem clear` clears golems within 16 blocks, `/bundlerefs golem clear 4` only those within 4, and golems farther away keep their memory (tab completion and the result message work).
 - [x] Permissions: as a non-operator (on a server, or singleplayer with cheats off) `/bundlerefs golem pause`, `resume` and `refresh` are refused or don't appear in tab completion, while `clear` and `zones` work. As an operator all of them work.
