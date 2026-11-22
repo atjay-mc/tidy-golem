@@ -8,6 +8,8 @@
 	"bundlerefs.config.barrels.desc": "Golems can deliver into barrels (vanilla: chests only).",
 	"bundlerefs.config.shulkers.name": "Golems use shulker boxes",
 	"bundlerefs.config.shulkers.desc": "Golems can deliver into placed shulker boxes.",
+	"bundlerefs.config.memory.name": "Golem memory",
+	"bundlerefs.config.memory.desc": "A golem remembers where it last delivered each item and goes there first. Sneak + right-click with an empty hand clears it.",
 	"bundlerefs.config.on": "ON",
 	"bundlerefs.config.off": "OFF",
 	"bundlerefs.config.remote": "Connected to a server: its own config file decides, so these are read-only here."
