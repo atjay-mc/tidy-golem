@@ -1,14 +1,19 @@
 package dev.bundlerefs;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.animal.golem.CopperGolem;
@@ -31,6 +36,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class BundleRefsCommand {
 	private static final int DEFAULT_RADIUS = 16, MAX_RADIUS = 128;
+	/** Game master permission (what vanilla's Commands.LEVEL_GAMEMASTERS was before 26.4 dropped that constant). */
+	private static final PermissionCheck GAMEMASTER = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
 
 	private BundleRefsCommand() {}
 
@@ -38,23 +45,30 @@ public final class BundleRefsCommand {
 		dispatcher.register(Commands.literal("bundlerefs").then(Commands.literal("golem")
 			.then(Commands.literal("clear")
 				.executes(c -> clear(c, DEFAULT_RADIUS))
-				.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-					.executes(c -> clear(c, IntegerArgumentType.getInteger(c, "radius")))))
-			.then(Commands.literal("refresh").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+					.executes(c -> clear(c, IntegerArgument.getInteger(c, "radius")))))
+			.then(Commands.literal("refresh").requires(Commands.hasPermission(GAMEMASTER))
 				.executes(c -> refresh(c, DEFAULT_RADIUS))
-				.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-					.executes(c -> refresh(c, IntegerArgumentType.getInteger(c, "radius")))))
-			.then(Commands.literal("pause").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+					.executes(c -> refresh(c, IntegerArgument.getInteger(c, "radius")))))
+			.then(Commands.literal("pause").requires(Commands.hasPermission(GAMEMASTER))
 				.executes(c -> pause(c, DEFAULT_RADIUS, null))
-				.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-					.executes(c -> pause(c, IntegerArgumentType.getInteger(c, "radius"), null))
-					.then(Commands.argument("name", StringArgumentType.word())
-						.executes(c -> pause(c, IntegerArgumentType.getInteger(c, "radius"), StringArgumentType.getString(c, "name"))))))
+				.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+					.executes(c -> pause(c, IntegerArgument.getInteger(c, "radius"), null))
+					.then(Commands.argument("name", StringArgument.word())
+						.executes(c -> pause(c, IntegerArgument.getInteger(c, "radius"), StringArgument.getString(c, "name"))))))
 			.then(Commands.literal("zones").executes(BundleRefsCommand::zones))
-			.then(Commands.literal("resume").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(Commands.argument("name", StringArgumentType.word())
-					.suggests((c, b) -> SharedSuggestionProvider.suggest(zoneNames(), b))
-					.executes(c -> resume(c, StringArgumentType.getString(c, "name")))))));
+			.then(Commands.literal("resume").requires(Commands.hasPermission(GAMEMASTER))
+				.then(Commands.argument("name", StringArgument.word())
+					.suggests(SuggestionProviders.serverOnly((server, c, b) -> suggestZones(b)))
+					.executes(c -> resume(c, StringArgument.getString(c, "name")))))));
+	}
+
+	/** Tab completion for resume: the zone names plus "all", filtered by what was typed. 26.4 only accepts custom suggestions registered through SuggestionProviders.serverOnly. */
+	private static CompletableFuture<Suggestions> suggestZones(SuggestionsBuilder builder) {
+		String typed = builder.getRemainingLowerCase();
+		for (String name : zoneNames()) if (name.toLowerCase().startsWith(typed)) builder.suggest(name);
+		return builder.buildFuture();
 	}
 
 	private static List<String> zoneNames() {

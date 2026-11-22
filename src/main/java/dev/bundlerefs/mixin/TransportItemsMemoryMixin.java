@@ -85,7 +85,7 @@ public abstract class TransportItemsMemoryMixin {
 			else {
 				// Full right now: skip it for this trip but KEEP the entry, so the golem comes back once there is room again.
 				TransportItemsBetweenContainers.TransportItemTarget candidate = bundlerefs$candidate(level, body, home);
-				if (candidate != null && bundlerefs$hasRoom(candidate.container(), body.getMainHandItem())) { cir.setReturnValue(Optional.of(candidate)); return; }
+				if (candidate != null && bundlerefs$hasRoom(candidate.getBlockEntityContainer(level), body.getMainHandItem())) { cir.setReturnValue(Optional.of(candidate)); return; }
 			}
 		}
 
@@ -94,7 +94,7 @@ public abstract class TransportItemsMemoryMixin {
 		if (bundlerefs$isGone(level, spill)) { overflow.remove(carried); return; }
 		TransportItemsBetweenContainers.TransportItemTarget candidate = bundlerefs$candidate(level, body, spill);
 		if (candidate == null) return; // not usable this trip (already tried, out of range, locked): keep it, vanilla searches
-		Container container = candidate.container();
+		Container container = candidate.getBlockEntityContainer(level);
 		// An overflow chest only takes the item while it is empty or holds it (vanilla's own rule) and has room; otherwise it is no overflow chest any more.
 		if ((container.isEmpty() || hasItemMatchingHandItem(body, container)) && bundlerefs$hasRoom(container, body.getMainHandItem())) cir.setReturnValue(Optional.of(candidate));
 		else overflow.remove(carried);
