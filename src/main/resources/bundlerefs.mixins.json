@@ -5,7 +5,10 @@
 	"mixins": [
 		"TransportItemsBetweenContainersMixin",
 		"GolemContainerTargetsMixin",
-		"ShulkerBoxOpenersMixin"
+		"ShulkerBoxOpenersMixin",
+		"CopperGolemMixin",
+		"TransportItemsMemoryMixin",
+		"TransportItemsPauseMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }
