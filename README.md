@@ -18,7 +18,7 @@ Each copper golem also remembers, for every item type, the container it last del
 - **`/bundlerefs golem refresh [radius]`** makes golems within `radius` blocks (default 16, up to 128) forget their overflow chests, so those items check all the chests again on the next trips. Nothing else a golem remembers is lost. Use it after you add a chest an overflow item belongs in.
 - The memory is saved with the golem, so it survives leaving and rejoining the world.
 - Bundle contents count as a match here too.
-- **Sneak + right-click a golem with an empty hand** to clear its memory (un-sneak to take the item it carries).
+- **Sneak + right-click a golem with both hands empty** to clear its memory (un-sneak to take the item it carries; with something in either hand the click does nothing special).
 - **`/bundlerefs golem clear [radius]`** clears the memory (homes and overflow chests) of every copper golem within `radius` blocks (default 16, up to 128) of you, for golems you can't reach. Anyone can use it, and players don't need the mod installed on a server.
 - **Permissions:** `pause`, `resume` and `refresh` need operator (game master) permission, because they change other players' golems or the server-wide zone list. `clear` and `zones` are open to everyone.
 - **Pause zones**, for when you rebuild or repair part of a sorting system and want the golems there to stand still:
