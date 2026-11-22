@@ -5,11 +5,11 @@ Fabric mod (`dev.bundlerefs`): bundles inside a container act as labels for what
 ## Where things are
 
 - `src/main/java/dev/bundlerefs/`
-  - `BundleRefs`: empty entrypoint on purpose. All behaviour lives in the mixins, so removing the mod is safe.
-  - `BundleRefsConfig`: settings in `config/bundlerefs.json` (`vanillaMode`, `mode` = `add` or `strict`, `golemsUseBarrels`, `golemsUseShulkerBoxes`).
-  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there", plus the bundle-only mode), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem). Registered in `src/main/resources/bundlerefs.mixins.json`.
+  - `BundleRefs`: entrypoint that only registers `/bundlerefs golem clear|refresh|pause|zones|resume` (`BundleRefsCommand`) and loads/drops the pause zones (`BundleRefsZones`) on server start/stop. All behaviour lives in the mixins, so removing the mod is safe. `GolemMemory`: the per-golem memory interface the mixins share.
+  - `BundleRefsConfig`: settings in `config/bundlerefs.json` (`vanillaMode`, `mode` = `add` or `strict`, `golemsUseBarrels`, `golemsUseShulkerBoxes`, `golemMemory`).
+  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there", plus the bundle-only mode), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem), `CopperGolemMixin` and `TransportItemsMemoryMixin` (golem memory), `TransportItemsPauseMixin` (golems inside a pause zone do no work). Registered in `src/main/resources/bundlerefs.mixins.json`.
 - `src/client/java/dev/bundlerefs/client/`: `BundleRefsModMenu` and `BundleRefsConfigScreen` (Mod Menu screen; edits the config live in singleplayer, read-only on a server).
-- `src/gametest/java/dev/bundlerefs/test/`: `BundleRefsGameTests`, `BundleRefsMoreGameTests`.
+- `src/gametest/java/dev/bundlerefs/test/`: `BundleRefsGameTests`, `BundleRefsMoreGameTests`, `BundleRefsMemoryGameTests` (golem memory, bundle labels, clear and refresh commands, pause zones).
 - `scripts/` and `.github/workflows/`: `lint`, `prepare-client`, `release`, `prerelease`; `ci`, `release`, `prerelease`.
 
 ## Rules for changes
