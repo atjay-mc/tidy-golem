@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2026-11-22)
+
+### Added
+- golem memory, bundle label learning, overflow chests and /bundlerefs golem commands
+
 ## 1.0.0 (2026-11-16)
 First release.
 
