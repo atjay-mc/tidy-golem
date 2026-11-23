@@ -1,6 +1,6 @@
-package dev.bundlerefs.client;
+package dev.tidygolem.client;
 
-import dev.bundlerefs.BundleRefsConfig;
+import dev.tidygolem.TidyGolemConfig;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 /** Mod Menu settings: vanilla mode, bundle only mode, and golems using barrels / shulker boxes, and golem memory. Same look as the vanilla Controls screen. */
-public class BundleRefsConfigScreen extends Screen {
+public class TidyGolemConfigScreen extends Screen {
 	private static final Identifier LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/menu_list_background.png");
 	private static final Identifier INWORLD_LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
 	private static final int LABEL = 0xFFFFFFFF, DETAIL = 0xFFB0B0B0, WARN = 0xFFFFAA55;
@@ -21,7 +21,7 @@ public class BundleRefsConfigScreen extends Screen {
 
 	private final Screen parent;
 	/** Vanilla mode, bundle only mode, golems use barrels, golems use shulker boxes, golem memory. While vanilla mode is on the others are disabled. */
-	private final boolean[] on = {BundleRefsConfig.vanilla(), BundleRefsConfig.strict(), BundleRefsConfig.barrels(), BundleRefsConfig.shulkerBoxes(), BundleRefsConfig.memory()};
+	private final boolean[] on = {TidyGolemConfig.vanilla(), TidyGolemConfig.strict(), TidyGolemConfig.barrels(), TidyGolemConfig.shulkerBoxes(), TidyGolemConfig.memory()};
 	private final Button[] toggles = new Button[OPTIONS.length];
 	/** On someone else's server the server's own file decides, so the switches are read-only here. */
 	private boolean remote;
@@ -29,8 +29,8 @@ public class BundleRefsConfigScreen extends Screen {
 	private final int[] rowY = new int[OPTIONS.length];
 	private int noteY;
 
-	public BundleRefsConfigScreen(Screen parent) {
-		super(Component.translatable("bundlerefs.config.title"));
+	public TidyGolemConfigScreen(Screen parent) {
+		super(Component.translatable("tidygolem.config.title"));
 		this.parent = parent;
 	}
 
@@ -43,7 +43,7 @@ public class BundleRefsConfigScreen extends Screen {
 		int y = HEADER + 12;
 		for (int i = 0; i < OPTIONS.length; i++) {
 			rowY[i] = y;
-			int lines = font.split(Component.translatable("bundlerefs.config." + OPTIONS[i] + ".desc"), textW).size();
+			int lines = font.split(Component.translatable("tidygolem.config." + OPTIONS[i] + ".desc"), textW).size();
 			y += Math.max(BUTTON_H, 12 + lines * LINE) + GAP;
 			final int option = i;
 			toggles[i] = addRenderableWidget(Button.builder(label(option), b -> {
@@ -65,7 +65,7 @@ public class BundleRefsConfigScreen extends Screen {
 	}
 
 	private Component label(int option) {
-		return Component.translatable(on[option] ? "bundlerefs.config.on" : "bundlerefs.config.off");
+		return Component.translatable(on[option] ? "tidygolem.config.on" : "tidygolem.config.off");
 	}
 
 	private void wrapped(GuiGraphicsExtractor g, Component text, int tx, int ty, int maxWidth, int color) {
@@ -95,10 +95,10 @@ public class BundleRefsConfigScreen extends Screen {
 		g.centeredText(font, title, width / 2, (HEADER - 8) / 2, LABEL);
 		for (int i = 0; i < OPTIONS.length; i++) {
 			boolean dimmed = i > 0 && on[0]; // disabled by vanilla mode
-			g.text(font, Component.translatable("bundlerefs.config." + OPTIONS[i] + ".name"), x, rowY[i] + 1, dimmed ? DETAIL : LABEL);
-			wrapped(g, Component.translatable("bundlerefs.config." + OPTIONS[i] + ".desc"), x, rowY[i] + 12, textW, dimmed ? 0xFF707070 : DETAIL);
+			g.text(font, Component.translatable("tidygolem.config." + OPTIONS[i] + ".name"), x, rowY[i] + 1, dimmed ? DETAIL : LABEL);
+			wrapped(g, Component.translatable("tidygolem.config." + OPTIONS[i] + ".desc"), x, rowY[i] + 12, textW, dimmed ? 0xFF707070 : DETAIL);
 		}
-		if (remote) wrapped(g, Component.translatable("bundlerefs.config.remote"), x, noteY, w, WARN);
+		if (remote) wrapped(g, Component.translatable("tidygolem.config.remote"), x, noteY, w, WARN);
 	}
 
 	@Override
@@ -108,6 +108,6 @@ public class BundleRefsConfigScreen extends Screen {
 
 	@Override
 	public void removed() {
-		if (!remote) BundleRefsConfig.set(on[0], on[1], on[2], on[3], on[4]);
+		if (!remote) TidyGolemConfig.set(on[0], on[1], on[2], on[3], on[4]);
 	}
 }

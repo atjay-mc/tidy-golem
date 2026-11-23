@@ -1,23 +1,24 @@
 {
 	"schemaVersion": 1,
-	"id": "bundlerefs",
+	"id": "tidygolem",
+	"provides": ["bundlerefs"],
 	"version": "${version}",
-	"name": "Bundle References",
-	"description": "Copper golems treat the items inside a bundle in a container as already there, so a bundle works as a sorting label for a chest. Optional: golems can deliver into barrels and shulker boxes. Adds no blocks or items.",
+	"name": "Tidy Golem",
+	"description": "Tidier copper golems: a bundle in a chest labels what belongs there, golems remember where each item goes and where the leftovers go, can deliver into barrels and shulker boxes, and can be reset or paused with commands. Adds no blocks or items.",
 	"authors": ["1atharvad"],
 	"license": "MIT",
 	"contact": {
-		"homepage": "https://github.com/adjay-mc/bundle-references",
-		"sources": "https://github.com/adjay-mc/bundle-references",
-		"issues": "https://github.com/adjay-mc/bundle-references/issues"
+		"homepage": "https://github.com/adjay-mc/tidy-golem",
+		"sources": "https://github.com/adjay-mc/tidy-golem",
+		"issues": "https://github.com/adjay-mc/tidy-golem/issues"
 	},
-	"icon": "assets/bundlerefs/icon.png",
+	"icon": "assets/tidygolem/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["dev.bundlerefs.BundleRefs"],
-		"modmenu": ["dev.bundlerefs.client.BundleRefsModMenu"]
+		"main": ["dev.tidygolem.TidyGolem"],
+		"modmenu": ["dev.tidygolem.client.TidyGolemModMenu"]
 	},
-	"mixins": ["bundlerefs.mixins.json"],
+	"mixins": ["tidygolem.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",

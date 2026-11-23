@@ -1,6 +1,6 @@
-package dev.bundlerefs.mixin;
+package dev.tidygolem.mixin;
 
-import dev.bundlerefs.BundleRefsConfig;
+import dev.tidygolem.TidyGolemConfig;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.PathfinderMob;
@@ -26,8 +26,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(TransportItemsBetweenContainers.class)
 public abstract class TransportItemsBetweenContainersMixin {
 	@Inject(method = "hasItemMatchingHandItem", at = @At("HEAD"), cancellable = true)
-	private static void bundlerefs$checkBundles(PathfinderMob body, Container container, CallbackInfoReturnable<Boolean> cir) {
-		if (BundleRefsConfig.vanilla()) return; // vanilla mode: the mod is soft-disabled
+	private static void tidygolem$checkBundles(PathfinderMob body, Container container, CallbackInfoReturnable<Boolean> cir) {
+		if (TidyGolemConfig.vanilla()) return; // vanilla mode: the mod is soft-disabled
 		Item wanted = body.getMainHandItem().getItem();
 		boolean sawBundle = false;
 		for (ItemStack stack : container) { // top-level stacks only
@@ -38,7 +38,7 @@ public abstract class TransportItemsBetweenContainersMixin {
 				if (inside.item().value() == wanted) { cir.setReturnValue(true); return; } // item type only, like vanilla
 			}
 		}
-		if (BundleRefsConfig.strict() && sawBundle) cir.setReturnValue(false); // allow-list: loose items don't count
+		if (TidyGolemConfig.strict() && sawBundle) cir.setReturnValue(false); // allow-list: loose items don't count
 		// otherwise fall through to vanilla's own check
 	}
 }

@@ -30,7 +30,7 @@ loom {
 	}
 
 	mods {
-		"bundlerefs" {
+		"tidygolem" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -53,7 +53,7 @@ if (devUtilDir.exists()) {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "bundlerefs_test"
+		modId = "tidygolem_test"
 		enableGameTests = true
 		enableClientGameTests = false
 		eula = true

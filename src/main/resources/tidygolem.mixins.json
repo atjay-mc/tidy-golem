@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "dev.bundlerefs.mixin",
+	"package": "dev.tidygolem.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"TransportItemsBetweenContainersMixin",

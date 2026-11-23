@@ -1,17 +1,17 @@
 {
 	"schemaVersion": 1,
-	"id": "bundlerefs_test",
+	"id": "tidygolem_test",
 	"version": "1.0.0",
-	"name": "Bundle References tests",
+	"name": "Tidy Golem tests",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"dev.bundlerefs.test.BundleRefsGameTests",
-			"dev.bundlerefs.test.BundleRefsMoreGameTests",
-			"dev.bundlerefs.test.BundleRefsMemoryGameTests"
+			"dev.tidygolem.test.TidyGolemGameTests",
+			"dev.tidygolem.test.TidyGolemMoreGameTests",
+			"dev.tidygolem.test.TidyGolemMemoryGameTests"
 		]
 	},
 	"depends": {
-		"bundlerefs": "*"
+		"tidygolem": "*"
 	}
 }

@@ -1,15 +1,15 @@
-# Bundle References
+# Tidy Golem
 
-Fabric mod (`dev.bundlerefs`): bundles inside a container act as labels for what that container is for, so copper golems deliver the listed items there. Server-side only; no blocks, items or registry entries. Players read [README.md](README.md); developers read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), which explains each mixin. Don't duplicate that here.
+Fabric mod (`dev.tidygolem`, formerly Bundle References): copper golems get tidier. Bundles inside a container act as labels for what that container is for, golems remember where each item goes (and their overflow chest), and `/tidygolem golem ...` commands clear, refresh or pause them. Server-side only; no blocks, items or registry entries. Players read [README.md](README.md); developers read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), which explains each mixin. Don't duplicate that here.
 
 ## Where things are
 
-- `src/main/java/dev/bundlerefs/`
-  - `BundleRefs`: entrypoint that only registers `/bundlerefs golem clear|refresh|pause|zones|resume` (`BundleRefsCommand`) and loads/drops the pause zones (`BundleRefsZones`) on server start/stop. All behaviour lives in the mixins, so removing the mod is safe. `GolemMemory`: the per-golem memory interface the mixins share.
-  - `BundleRefsConfig`: settings in `config/bundlerefs.json` (`vanillaMode`, `mode` = `add` or `strict`, `golemsUseBarrels`, `golemsUseShulkerBoxes`, `golemMemory`).
-  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there", plus the bundle-only mode), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem), `CopperGolemMixin` and `TransportItemsMemoryMixin` (golem memory), `TransportItemsPauseMixin` (golems inside a pause zone do no work). Registered in `src/main/resources/bundlerefs.mixins.json`.
-- `src/client/java/dev/bundlerefs/client/`: `BundleRefsModMenu` and `BundleRefsConfigScreen` (Mod Menu screen; edits the config live in singleplayer, read-only on a server).
-- `src/gametest/java/dev/bundlerefs/test/`: `BundleRefsGameTests`, `BundleRefsMoreGameTests`, `BundleRefsMemoryGameTests` (golem memory, bundle labels, clear and refresh commands, pause zones).
+- `src/main/java/dev/tidygolem/`
+  - `TidyGolem`: entrypoint that only registers `/tidygolem golem clear|refresh|pause|zones|resume` (`TidyGolemCommand`) and loads/drops the pause zones (`TidyGolemZones`) on server start/stop. All behaviour lives in the mixins, so removing the mod is safe. `GolemMemory`: the per-golem memory interface the mixins share.
+  - `TidyGolemConfig`: settings in `config/tidygolem.json` (`vanillaMode`, `mode` = `add` or `strict`, `golemsUseBarrels`, `golemsUseShulkerBoxes`, `golemMemory`).
+  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there", plus the bundle-only mode), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem), `CopperGolemMixin` and `TransportItemsMemoryMixin` (golem memory), `TransportItemsPauseMixin` (golems inside a pause zone do no work). Registered in `src/main/resources/tidygolem.mixins.json`.
+- `src/client/java/dev/tidygolem/client/`: `TidyGolemModMenu` and `TidyGolemConfigScreen` (Mod Menu screen; edits the config live in singleplayer, read-only on a server).
+- `src/gametest/java/dev/tidygolem/test/`: `TidyGolemGameTests`, `TidyGolemMoreGameTests`, `TidyGolemMemoryGameTests` (golem memory, bundle labels, clear and refresh commands, pause zones).
 - `scripts/` and `.github/workflows/`: `lint`, `prepare-client`, `release`, `prerelease`; `ci`, `release`, `prerelease`.
 
 ## Rules for changes
@@ -17,7 +17,7 @@ Fabric mod (`dev.bundlerefs`): bundles inside a container act as labels for what
 - **Vanilla mode must stay a full off switch.** Every hook has to return to vanilla behaviour at once when it is on.
 - **The golem must never put items into a bundle.** Bundles are only read, and only bundles lying directly in the container count (not a bundle inside a shulker box inside a chest).
 - **Don't touch hopper or inventory internals.** The mod is deliberately independent of Lithium. Hook the golem logic only.
-- **A new setting touches several places:** `BundleRefsConfig`, the config screen, `lang/en_us.json`, the README settings table and JSON example, the checklist.
+- **A new setting touches several places:** `TidyGolemConfig`, the config screen, `lang/en_us.json`, the README settings table and JSON example, the checklist.
 - **Compatibility:** works with Bundle Upgrade (it reads the `bundle_contents` component) and with Slot Control. Don't break either.
 - **Tests:** add or update a game test for new logic. Behaviour that needs real golem walks goes in `docs/CLIENT_CHECKLIST.md` as an unchecked item; never tick items. Tests are not run by Claude (see workspace rules).
 
