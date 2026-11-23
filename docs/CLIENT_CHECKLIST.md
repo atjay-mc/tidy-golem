@@ -1,4 +1,4 @@
-# Bundle References: manual checklist
+# Tidy Golem: manual checklist
 
 What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu is loaded in the dev client).
 
@@ -24,34 +24,39 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 - [x] Overflow chest (empty, with a hopper under it): break the remembered chest and let golems deliver to the overflow chest for a while. Place the filter chest back (bundle or the item inside). Golems then go to the filter chest again and never remember the overflow chest.
 - [x] Learning from visits: a chest with a bundle listing oak logs and birch logs. A golem carrying anything else (say, sand) opens it on its search and refuses. Afterwards golems carrying oak logs or birch logs, without ever having delivered them anywhere, go straight to that chest. The copper source chests are never learned.
 - [x] Overflow chest memory: an item with no chest of its own (say, dirt) goes into an empty overflow chest once. On the next trips the golem walks straight to that overflow chest for dirt without visiting the other chests. If the overflow chest is full or no longer takes dirt, the golem falls back to searching all chests. The overflow chest never becomes the golem's home for dirt, even once it holds some dirt.
-- [x] Refresh: with that setup, place a chest with a bundle listing dirt and run `/bundlerefs golem refresh` (and with a radius). On its next dirt trip the golem checks the chests again, finds the new labelled chest and goes there from then on. Homes it already had are unchanged. Golems outside the radius keep their overflow chests.
-- [x] `/bundlerefs golem clear` and sneak + right-click also forget the overflow chests.
+- [x] Refresh: with that setup, place a chest with a bundle listing dirt and run `/tidygolem golem refresh` (and with a radius). On its next dirt trip the golem checks the chests again, finds the new labelled chest and goes there from then on. Homes it already had are unchanged. Golems outside the radius keep their overflow chests.
+- [x] `/tidygolem golem clear` and sneak + right-click also forget the overflow chests.
 - [x] Memory survives leaving and rejoining the world.
 - [x] Sneak + right-click a golem with both hands empty clears its memory (action-bar message); the golem walks the normal search again. Un-sneaked click still takes the carried item.
 - [x] Sneak + right-click a golem while holding an item (for example a stick) in either hand does NOT clear its memory; only with both hands empty.
-- [x] `/bundlerefs golem clear` clears golems within 16 blocks, `/bundlerefs golem clear 4` only those within 4, and golems farther away keep their memory (tab completion and the result message work).
-- [x] Permissions: as a non-operator (on a server, or singleplayer with cheats off) `/bundlerefs golem pause`, `resume` and `refresh` are refused or don't appear in tab completion, while `clear` and `zones` work. As an operator all of them work.
-- [x] Pause zones: `/bundlerefs golem pause` (and with a radius and a name): golems inside stop mid-walk and stand still, keep what they carry, and no chest lid stays open afterwards (check a golem paused while at a chest); golems outside keep working. Make two zones in different places: `/bundlerefs golem zones` lists both, `/bundlerefs golem resume <name>` (tab completion offers the names) frees only that one's golems, `resume all` frees the rest. A used name is refused, and so is the name `all`. Zones are still there after leaving and rejoining the world and after restarting the server. Vanilla mode ON: zones have no effect.
+- [x] `/tidygolem golem clear` clears golems within 16 blocks, `/tidygolem golem clear 4` only those within 4, and golems farther away keep their memory (tab completion and the result message work).
+- [x] Permissions: as a non-operator (on a server, or singleplayer with cheats off) `/tidygolem golem pause`, `resume` and `refresh` are refused or don't appear in tab completion, while `clear` and `zones` work. As an operator all of them work.
+- [x] Pause zones: `/tidygolem golem pause` (and with a radius and a name): golems inside stop mid-walk and stand still, keep what they carry, and no chest lid stays open afterwards (check a golem paused while at a chest); golems outside keep working. Make two zones in different places: `/tidygolem golem zones` lists both, `/tidygolem golem resume <name>` (tab completion offers the names) frees only that one's golems, `resume all` frees the rest. A used name is refused, and so is the name `all`. Zones are still there after leaving and rejoining the world and after restarting the server. Vanilla mode ON: zones have no effect.
 - [x] Golem memory OFF in Mod Menu, and Vanilla mode ON: golems search like before, nothing is remembered.
 - [x] Bundle reference as memory: a chest with a bundle listing oak logs (no loose logs). The golem delivers oak logs there because of the bundle, and on the next oak log trip goes straight to it. Then take the logs out of the chest and the oak logs out of the bundle (loose logs would still count as a match). On the next oak log trip the golem walks to that chest, it refuses, and the golem forgets it and searches like vanilla.
 - [x] Feature 1 checks above still pass, with and without Lithium.
 
-## Mod Menu > Bundle References
+## Mod Menu > Tidy Golem
 - [x] Controls-style background; five rows (Vanilla mode, Bundle only mode, Golems use barrels, Golems use shulker boxes, Golem memory) with ON/OFF switches and Done. At GUI scale 5 nothing overlaps and no text leaves its row; the same after resizing the window.
 - [x] Vanilla mode ON greys out the other four switches and dims their text; OFF re-enables them with their old values.
-- [x] Changes apply immediately in singleplayer (no restart); the values are in `config/bundlerefs.json`.
+- [x] Changes apply immediately in singleplayer (no restart); the values are in `config/tidygolem.json`.
 - [x] Connected to another server: switches are read-only with the note.
 
 ## Other mods
 - [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
 - [x] Remove the mod: golems behave like vanilla, no errors.
 
+## Rename (Bundle References to Tidy Golem)
+- [ ] Start the game with a 1.1.0 `config/bundlerefs.json` and no `config/tidygolem.json`: the settings carry over and `config/tidygolem.json` is written. With both files, the new one wins.
+- [ ] Open a world saved by 1.1.0 (use `npm run client:new-world` for a copy) with golems that had memory and pause zones: the golems still go to their remembered chests, and `/tidygolem golem zones` lists the old zones. After a save, `data/tidygolem_zones.json` exists.
+- [ ] Mod Menu lists "Tidy Golem" with its settings screen, and `/tidygolem golem ...` works. The old `/bundlerefs golem zones` still works as an alias (also from a command block or a function).
+
 ## Minecraft 26.4 (snapshot 9)
 
-Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen was reworked for the new GUI API and Mod Menu is now `22.0.0-alpha.7`.
+Everything above was ticked on 26.3, except the rename items. Re-check on snapshot 9; the config screen was reworked for the new GUI API and Mod Menu is now `22.0.0-alpha.7`.
 
-- [x] Mod Menu > Bundle References opens: background, header and footer separators, four rows with ON/OFF switches and Done. At GUI scale 5 nothing overlaps, and the same after resizing the window.
-- [x] Vanilla mode ON greys out the other three switches; OFF re-enables them. Changes apply immediately in singleplayer and are saved in `config/bundlerefs.json`. Connected to another server, the switches are read-only with the note.
+- [x] Mod Menu > Tidy Golem opens: background, header and footer separators, four rows with ON/OFF switches and Done. At GUI scale 5 nothing overlaps, and the same after resizing the window.
+- [x] Vanilla mode ON greys out the other three switches; OFF re-enables them. Changes apply immediately in singleplayer and are saved in `config/tidygolem.json`. Connected to another server, the switches are read-only with the note.
 - [x] Golem delivery: into a chest with a bundle (never into the bundle), Bundle only mode, Vanilla mode, and a golem carrying an unrelated item does not choose that chest.
 - [x] Barrels and placed shulker boxes as destinations (switches ON): delivery works, lids close again afterwards, and a block above a barrel does not stop the golem.
 - [x] Copper chests as pick-up sources still work, and a golem picks up only from copper chests as in vanilla.

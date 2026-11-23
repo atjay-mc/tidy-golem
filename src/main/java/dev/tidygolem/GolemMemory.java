@@ -1,4 +1,4 @@
-package dev.bundlerefs;
+package dev.tidygolem;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -17,14 +17,14 @@ import net.minecraft.world.item.component.BundleContents;
  */
 public interface GolemMemory {
 	/** Per item type, the container the golem knows it belongs in (delivered there before, or read from a bundle label). */
-	Map<Item, GlobalPos> bundlerefs$memory();
+	Map<Item, GlobalPos> tidygolem$memory();
 
 	/**
 	 * Per item type with no home, the overflow chest (it took the item only because it was empty) the golem delivers it to,
-	 * so it goes there directly instead of trying every chest. /bundlerefs golem refresh forgets these, so the golem
+	 * so it goes there directly instead of trying every chest. /tidygolem golem refresh forgets these, so the golem
 	 * checks all the chests again.
 	 */
-	Map<Item, GlobalPos> bundlerefs$overflow();
+	Map<Item, GlobalPos> tidygolem$overflow();
 
 	/**
 	 * The item types that bundles lying directly in the container list: its explicit labels. Loose items do not count here,

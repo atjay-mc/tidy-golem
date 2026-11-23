@@ -1,4 +1,4 @@
-package dev.bundlerefs.mixin;
+package dev.tidygolem.mixin;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,21 +18,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ShulkerBoxBlockEntity.class)
 public abstract class ShulkerBoxOpenersMixin {
-	@Unique private final List<ContainerUser> bundlerefs$openers = new ArrayList<>(1);
+	@Unique private final List<ContainerUser> tidygolem$openers = new ArrayList<>(1);
 
 	@Inject(method = "startOpen", at = @At("TAIL"))
-	private void bundlerefs$rememberOpener(ContainerUser user, CallbackInfo ci) {
-		if (!bundlerefs$openers.contains(user)) bundlerefs$openers.add(user);
+	private void tidygolem$rememberOpener(ContainerUser user, CallbackInfo ci) {
+		if (!tidygolem$openers.contains(user)) tidygolem$openers.add(user);
 	}
 
 	@Inject(method = "stopOpen", at = @At("HEAD"))
-	private void bundlerefs$forgetOpener(ContainerUser user, CallbackInfo ci) {
-		bundlerefs$openers.remove(user);
+	private void tidygolem$forgetOpener(ContainerUser user, CallbackInfo ci) {
+		tidygolem$openers.remove(user);
 	}
 
 	/** Same method as Container's default, now answering with the entities that really opened this box. */
 	public List<ContainerUser> getEntitiesWithContainerOpen() {
-		bundlerefs$openers.removeIf(u -> u.getLivingEntity().isRemoved()); // a golem that died or left must not hold the lid
-		return List.copyOf(bundlerefs$openers);
+		tidygolem$openers.removeIf(u -> u.getLivingEntity().isRemoved()); // a golem that died or left must not hold the lid
+		return List.copyOf(tidygolem$openers);
 	}
 }

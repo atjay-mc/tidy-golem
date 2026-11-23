@@ -1,6 +1,8 @@
-# Bundle References
+# Tidy Golem
 
-Teach copper golems what belongs where, using a bundle. Put a bundle in a chest, put the items you want in the bundle, and copper golems will deliver those items to that chest. No new blocks or items.
+Tidier copper golems. Put a bundle in a chest, put the items you want in the bundle, and copper golems deliver those items to that chest. Golems also remember where each item goes (and where the leftovers go), can use barrels and shulker boxes, and you can reset or pause them with a few commands. No new blocks or items.
+
+> Formerly **Bundle References**. The old config file and the saved golem data and pause zones are read once and carried over, and the command is now `/tidygolem`. The old `/bundlerefs` still works as an alias for now, and the old mod id is provided too, so mods or modpacks that depend on `bundlerefs` keep loading.
 
 ## How it works
 In vanilla, a copper golem carrying an item only delivers it to a chest that is empty or already holds that item. With this mod, **the items inside a bundle count as "already there"**. So a bundle in a chest works as a label for what that chest is for, even when the chest itself is empty.
@@ -15,16 +17,16 @@ Each copper golem also remembers, for every item type, the container it last del
 - Only a chest that holds the item, or has a bundle listing it, is remembered. An empty overflow chest is never remembered.
 - A golem also **learns from every chest it opens** while carrying an item: if that chest has a bundle, the golem remembers the chest for each item the bundle lists (when it has no chest for that item yet), even if the chest refused what the golem was carrying. Only bundle labels are learned this way, never loose items.
 - When a golem delivers an item to a chest that doesn't match it (an empty overflow chest), it remembers that chest as the item's **overflow chest**. From then on an item with no chest of its own goes straight to its overflow chest instead of trying every chest. The golem keeps using it while it still takes the item and has room.
-- **`/bundlerefs golem refresh [radius]`** makes golems within `radius` blocks (default 16, up to 128) forget their overflow chests, so those items check all the chests again on the next trips. Nothing else a golem remembers is lost. Use it after you add a chest an overflow item belongs in.
+- **`/tidygolem golem refresh [radius]`** makes golems within `radius` blocks (default 16, up to 128) forget their overflow chests, so those items check all the chests again on the next trips. Nothing else a golem remembers is lost. Use it after you add a chest an overflow item belongs in.
 - The memory is saved with the golem, so it survives leaving and rejoining the world.
 - Bundle contents count as a match here too.
 - **Sneak + right-click a golem with both hands empty** to clear its memory (un-sneak to take the item it carries; with something in either hand the click does nothing special).
-- **`/bundlerefs golem clear [radius]`** clears the memory (homes and overflow chests) of every copper golem within `radius` blocks (default 16, up to 128) of you, for golems you can't reach. Anyone can use it, and players don't need the mod installed on a server.
+- **`/tidygolem golem clear [radius]`** clears the memory (homes and overflow chests) of every copper golem within `radius` blocks (default 16, up to 128) of you, for golems you can't reach. Anyone can use it, and players don't need the mod installed on a server.
 - **Permissions:** `pause`, `resume` and `refresh` need operator (game master) permission, because they change other players' golems or the server-wide zone list. `clear` and `zones` are open to everyone.
 - **Pause zones**, for when you rebuild or repair part of a sorting system and want the golems there to stand still:
-  - `/bundlerefs golem pause [radius] [name]` adds a pause zone around you (a cube; radius default 16, up to 128; the name defaults to `pause-1`, `pause-2`, ...). Copper golems inside it stop working and keep what they carry.
-  - You can have several zones. `/bundlerefs golem zones` lists them, and `/bundlerefs golem resume <name>` removes one (`/bundlerefs golem resume all` removes every zone), so its golems work again.
-  - Zones are saved with the world (`data/bundlerefs_zones.json`), so they survive a restart. A golem that walks out of a zone works again. Vanilla mode ignores zones.
+  - `/tidygolem golem pause [radius] [name]` adds a pause zone around you (a cube; radius default 16, up to 128; the name defaults to `pause-1`, `pause-2`, ...). Copper golems inside it stop working and keep what they carry.
+  - You can have several zones. `/tidygolem golem zones` lists them, and `/tidygolem golem resume <name>` removes one (`/tidygolem golem resume all` removes every zone), so its golems work again.
+  - Zones are saved with the world (`data/tidygolem_zones.json`), so they survive a restart. A golem that walks out of a zone works again. Vanilla mode ignores zones.
 - Switch it off with **Golem memory** in the settings.
 
 ### A quick example
@@ -34,12 +36,12 @@ Each copper golem also remembers, for every item type, the container it last del
 
 ## Install
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) 0.165.0 or newer for Minecraft 26.3 (Java 25).
-2. Download the jar from the [Releases page](https://github.com/adjay-mc/bundle-references/releases) (the file without `-sources`) and put it in your `mods` folder.
+2. Download the jar from the [Releases page](https://github.com/adjay-mc/tidy-golem/releases) (the file without `-sources`) and put it in your `mods` folder.
 3. It works on the **server** (no player needs it) and in singleplayer.
 4. Optional: [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings screen.
 
 ## Settings
-Open **Mod Menu > Bundle References**, or edit `config/bundlerefs.json`.
+Open **Mod Menu > Tidy Golem**, or edit `config/tidygolem.json`.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -51,7 +53,7 @@ Open **Mod Menu > Bundle References**, or edit `config/bundlerefs.json`.
 
 Barrels and shulker boxes are delivery targets only: golems still pick items up from copper chests, as in vanilla.
 
-Changes in Mod Menu apply immediately in singleplayer. On a dedicated server, edit that server's `config/bundlerefs.json` and restart; the Mod Menu switches are read-only while you're connected to a server.
+Changes in Mod Menu apply immediately in singleplayer. On a dedicated server, edit that server's `config/tidygolem.json` and restart; the Mod Menu switches are read-only while you're connected to a server.
 
 ```json
 {"vanillaMode": false, "mode": "add", "golemsUseBarrels": false, "golemsUseShulkerBoxes": false, "golemMemory": true}
@@ -67,14 +69,14 @@ Changes in Mod Menu apply immediately in singleplayer. On a dedicated server, ed
 Safe at any time. Nothing is added to your world apart from the optional memory data on each copper golem, which vanilla ignores, so golems just go back to vanilla behaviour.
 
 ## Problems
-Open an [issue](https://github.com/adjay-mc/bundle-references/issues) with your game log and what the golem did.
+Open an [issue](https://github.com/adjay-mc/tidy-golem/issues) with your game log and what the golem did.
 
 ## FAQ
 **The golem ignores my bundle.** The bundle has to be in the container itself, and hold the item the golem carries. An empty bundle does nothing. Check that Vanilla mode is off.
 
 **The golem won't use my barrel or shulker box.** Switch on "Golems use barrels" or "Golems use shulker boxes". They are off by default so golems stay vanilla.
 
-**The golem keeps going to the old chest.** It forgets a chest the first time that chest refuses the item (a full chest is kept on purpose). To reset a golem at once, sneak + right-click it with an empty hand, use `/bundlerefs golem clear`, or switch off Golem memory.
+**The golem keeps going to the old chest.** It forgets a chest the first time that chest refuses the item (a full chest is kept on purpose). To reset a golem at once, sneak + right-click it with an empty hand, use `/tidygolem golem clear`, or switch off Golem memory.
 
 **Does it put items into the bundle?** No. Bundles are only read.
 

@@ -1,15 +1,15 @@
 {
-  "name": "bundle-references",
+  "name": "tidy-golem",
   "private": true,
   "author": "1atharvad",
-  "description": "Task runner for the Bundle References Fabric mod (wraps Gradle and git release steps).",
-  "homepage": "https://github.com/adjay-mc/bundle-references#readme",
+  "description": "Task runner for the Tidy Golem Fabric mod (wraps Gradle and git release steps).",
+  "homepage": "https://github.com/adjay-mc/tidy-golem#readme",
   "bugs": {
-    "url": "https://github.com/adjay-mc/bundle-references/issues"
+    "url": "https://github.com/adjay-mc/tidy-golem/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adjay-mc/bundle-references.git"
+    "url": "git+https://github.com/adjay-mc/tidy-golem.git"
   },
   "license": "MIT",
   "directories": {

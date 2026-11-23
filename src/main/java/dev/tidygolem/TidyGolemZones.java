@@ -1,4 +1,4 @@
-package dev.bundlerefs;
+package dev.tidygolem;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -16,12 +16,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The pause zones made by /bundlerefs golem pause: named cubes (centre + radius, in one dimension). A copper golem standing
+ * The pause zones made by /tidygolem golem pause: named cubes (centre + radius, in one dimension). A copper golem standing
  * inside any zone does no transport work; it works again as soon as the zone is removed or the golem leaves it. Zones are
- * kept in memory while a server runs and saved to {@code <world>/data/bundlerefs_zones.json} whenever they change (a plain
+ * kept in memory while a server runs and saved to {@code <world>/data/tidygolem_zones.json} whenever they change (a plain
  * file, not game data, so removing the mod leaves nothing the game reads). Server thread only.
  */
-public final class BundleRefsZones {
+public final class TidyGolemZones {
 	/** A pause zone: the cube of 2 * radius blocks around (x, y, z) in the given dimension (like "minecraft:overworld"). */
 	public record Zone(String name, String dimension, double x, double y, double z, int radius) {
 		boolean contains(String dimensionId, Vec3 pos) {
@@ -29,30 +29,34 @@ public final class BundleRefsZones {
 		}
 	}
 
-	private static final Logger LOGGER = LoggerFactory.getLogger("bundlerefs");
+	private static final Logger LOGGER = LoggerFactory.getLogger("tidygolem");
 	private static final List<Zone> ZONES = new ArrayList<>();
 	private static Path file;
 
-	private BundleRefsZones() {}
+	private TidyGolemZones() {}
 
 	/** Server start: reads the zones of this world (none if the file is missing or unreadable). */
 	public static void load(MinecraftServer server) {
 		ZONES.clear();
-		file = server.getWorldPath(LevelResource.DATA).resolve("bundlerefs_zones.json");
+		file = server.getWorldPath(LevelResource.DATA).resolve("tidygolem_zones.json");
+		// Zones saved before the rename (1.1.0 and earlier) are read from the old file name once, then saved under the new one.
+		Path source = Files.exists(file) ? file : server.getWorldPath(LevelResource.DATA).resolve("bundlerefs_zones.json");
 		try {
-			if (!Files.exists(file)) return;
-			for (JsonElement e : JsonParser.parseString(Files.readString(file)).getAsJsonArray()) {
+			if (!Files.exists(source)) return;
+			for (JsonElement e : JsonParser.parseString(Files.readString(source)).getAsJsonArray()) {
 				try { // a bad entry is skipped on its own, so it cannot take the other zones with it
 					JsonObject o = e.getAsJsonObject();
 					ZONES.add(new Zone(o.get("name").getAsString(), o.get("dimension").getAsString(),
 						o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble(), o.get("radius").getAsInt()));
 				} catch (Exception bad) {
-					LOGGER.warn("Skipping an unreadable pause zone in {}", file, bad);
+					LOGGER.warn("Skipping an unreadable pause zone in {}", source, bad);
 				}
 			}
+			// Even with no zones left: the new file then exists, so the old one is not read (and its bad entries not reported) again.
+			if (source != file) save();
 		} catch (Exception ex) {
 			ZONES.clear(); // the file as a whole is unreadable: start without zones
-			LOGGER.warn("Could not read the pause zones in {}", file, ex);
+			LOGGER.warn("Could not read the pause zones in {}", source, ex);
 		}
 	}
 

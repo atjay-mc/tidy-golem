@@ -1,6 +1,6 @@
-package dev.bundlerefs.mixin;
+package dev.tidygolem.mixin;
 
-import dev.bundlerefs.BundleRefsConfig;
+import dev.tidygolem.TidyGolemConfig;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.GlobalPos;
@@ -38,35 +38,35 @@ public abstract class GolemContainerTargetsMixin {
 	@Shadow private TransportItemsBetweenContainers.TransportItemTarget isTargetValidToPick(PathfinderMob body, Level level, BlockEntity blockEntity,
 		Set<GlobalPos> visited, Set<GlobalPos> unreachable, AABB searchArea) { throw new AssertionError(); }
 
-	private static boolean bundlerefs$extraType(BlockState state) {
-		if (BundleRefsConfig.vanilla()) return false;
-		return (BundleRefsConfig.barrels() && state.is(Blocks.BARREL))
-			|| (BundleRefsConfig.shulkerBoxes() && state.getBlock() instanceof ShulkerBoxBlock);
+	private static boolean tidygolem$extraType(BlockState state) {
+		if (TidyGolemConfig.vanilla()) return false;
+		return (TidyGolemConfig.barrels() && state.is(Blocks.BARREL))
+			|| (TidyGolemConfig.shulkerBoxes() && state.getBlock() instanceof ShulkerBoxBlock);
 	}
 
-	private static boolean bundlerefs$extraEntity(BlockEntity be) {
-		return (BundleRefsConfig.barrels() && be instanceof BarrelBlockEntity)
-			|| (BundleRefsConfig.shulkerBoxes() && be instanceof ShulkerBoxBlockEntity);
+	private static boolean tidygolem$extraEntity(BlockEntity be) {
+		return (TidyGolemConfig.barrels() && be instanceof BarrelBlockEntity)
+			|| (TidyGolemConfig.shulkerBoxes() && be instanceof ShulkerBoxBlockEntity);
 	}
 
 	/** A barrel / shulker box is a valid DESTINATION (a golem carrying something), never a pick-up source. */
 	@Inject(method = "isWantedBlock", at = @At("RETURN"), cancellable = true)
-	private void bundlerefs$wantExtraDestinations(PathfinderMob mob, BlockState block, CallbackInfoReturnable<Boolean> cir) {
-		if (!cir.getReturnValue() && !mob.getMainHandItem().isEmpty() && bundlerefs$extraType(block)) cir.setReturnValue(true);
+	private void tidygolem$wantExtraDestinations(PathfinderMob mob, BlockState block, CallbackInfoReturnable<Boolean> cir) {
+		if (!cir.getReturnValue() && !mob.getMainHandItem().isEmpty() && tidygolem$extraType(block)) cir.setReturnValue(true);
 	}
 
 	/** Vanilla's "blocked" test is for chests (a solid block above, a sitting cat); it would wrongly reject barrels. */
 	@Inject(method = "isTargetBlocked", at = @At("HEAD"), cancellable = true)
-	private void bundlerefs$notBlocked(Level level, TransportItemsBetweenContainers.TransportItemTarget target, CallbackInfoReturnable<Boolean> cir) {
-		if (!BundleRefsConfig.vanilla() && bundlerefs$extraEntity(target.blockEntity())) cir.setReturnValue(false);
+	private void tidygolem$notBlocked(Level level, TransportItemsBetweenContainers.TransportItemTarget target, CallbackInfoReturnable<Boolean> cir) {
+		if (!TidyGolemConfig.vanilla() && tidygolem$extraEntity(target.blockEntity())) cir.setReturnValue(false);
 	}
 
 	/** Vanilla's search loops over chest block entities only: look at barrels / shulker boxes too and keep the closest valid one. */
 	@Inject(method = "getTransportTarget", at = @At("RETURN"), cancellable = true)
-	private void bundlerefs$searchExtraTargets(ServerLevel level, PathfinderMob body,
+	private void tidygolem$searchExtraTargets(ServerLevel level, PathfinderMob body,
 			CallbackInfoReturnable<Optional<TransportItemsBetweenContainers.TransportItemTarget>> cir) {
-		if (BundleRefsConfig.vanilla() || body.getMainHandItem().isEmpty()) return; // only deliveries
-		if (!BundleRefsConfig.barrels() && !BundleRefsConfig.shulkerBoxes()) return;
+		if (TidyGolemConfig.vanilla() || body.getMainHandItem().isEmpty()) return; // only deliveries
+		if (!TidyGolemConfig.barrels() && !TidyGolemConfig.shulkerBoxes()) return;
 		AABB area = getTargetSearchArea(body);
 		Set<GlobalPos> visited = getVisitedPositions(body), unreachable = getUnreachablePositions(body);
 		TransportItemsBetweenContainers.TransportItemTarget best = cir.getReturnValue().orElse(null);
@@ -76,7 +76,7 @@ public abstract class GolemContainerTargetsMixin {
 			LevelChunk chunk = level.getChunkSource().getChunkNow(chunkPos.x(), chunkPos.z());
 			if (chunk == null) continue;
 			for (BlockEntity be : chunk.getBlockEntities().values()) {
-				if (!bundlerefs$extraEntity(be)) continue;
+				if (!tidygolem$extraEntity(be)) continue;
 				BlockPos pos = be.getBlockPos();
 				double distance = pos.distToCenterSqr(body.position());
 				if (distance >= closest) continue;

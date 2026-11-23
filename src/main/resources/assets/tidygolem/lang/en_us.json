@@ -1,0 +1,16 @@
+{
+	"tidygolem.config.title": "Tidy Golem",
+	"tidygolem.config.vanilla.name": "Vanilla mode",
+	"tidygolem.config.vanilla.desc": "Turns the mod off: copper golems behave exactly like vanilla. The options below are disabled while this is on.",
+	"tidygolem.config.strict.name": "Bundle only mode",
+	"tidygolem.config.strict.desc": "A container with a bundle only takes the items listed in that bundle and ignores its other items.",
+	"tidygolem.config.barrels.name": "Golems use barrels",
+	"tidygolem.config.barrels.desc": "Golems can deliver into barrels (vanilla: chests only).",
+	"tidygolem.config.shulkers.name": "Golems use shulker boxes",
+	"tidygolem.config.shulkers.desc": "Golems can deliver into placed shulker boxes.",
+	"tidygolem.config.memory.name": "Golem memory",
+	"tidygolem.config.memory.desc": "A golem remembers where it last delivered each item and goes there first. Sneak + right-click with an empty hand clears it.",
+	"tidygolem.config.on": "ON",
+	"tidygolem.config.off": "OFF",
+	"tidygolem.config.remote": "Connected to a server: its own config file decides, so these are read-only here."
+}
