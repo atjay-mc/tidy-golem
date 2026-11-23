@@ -54,11 +54,6 @@ public final class TidyGolemConfig {
 	public static boolean shulkerBoxes() { return shulkerBoxes; }
 	public static boolean memory() { return memory; }
 
-	/** Sets the four original switches and leaves golem memory as it is. */
-	public static void set(boolean vanillaMode, boolean strictMode, boolean useBarrels, boolean useShulkerBoxes) {
-		set(vanillaMode, strictMode, useBarrels, useShulkerBoxes, memory);
-	}
-
 	public static void set(boolean vanillaMode, boolean strictMode, boolean useBarrels, boolean useShulkerBoxes, boolean golemMemory) {
 		vanilla = vanillaMode;
 		strict = strictMode;

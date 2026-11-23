@@ -52,21 +52,21 @@ public class TidyGolemGameTests {
 	@GameTest(maxTicks = 20)
 	public void bundleContentsCountAsPresent(GameTestHelper helper) throws Exception {
 		try {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 			Container chest = chestWith(bundleOf(Items.OAK_LOG), new ItemStack(Items.DIRT));
 			helper.assertTrue(accepts(golemCarrying(helper, Items.OAK_LOG), chest), "an item listed in the bundle is accepted");
 			helper.assertFalse(accepts(golemCarrying(helper, Items.STONE), chest), "an item in neither the bundle nor the chest is refused");
 			helper.assertTrue(accepts(golemCarrying(helper, Items.DIRT), chest), "a loose matching item is still accepted (add mode)");
 			helper.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void bundleOnlyModeIgnoresLooseItems(GameTestHelper helper) throws Exception {
 		try {
-			TidyGolemConfig.set(false, true, false, false);
+			TidyGolemConfig.set(false, true, false, false, true);
 			Container withBundle = chestWith(bundleOf(Items.OAK_LOG), new ItemStack(Items.DIRT));
 			helper.assertTrue(accepts(golemCarrying(helper, Items.OAK_LOG), withBundle), "bundle item accepted");
 			helper.assertFalse(accepts(golemCarrying(helper, Items.DIRT), withBundle), "loose item ignored while a bundle is present");
@@ -74,32 +74,32 @@ public class TidyGolemGameTests {
 			helper.assertTrue(accepts(golemCarrying(helper, Items.DIRT), noBundle), "no bundle: normal vanilla behaviour");
 			helper.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void emptyBundleIsIgnored(GameTestHelper helper) throws Exception {
 		try {
-			TidyGolemConfig.set(false, true, false, false);
+			TidyGolemConfig.set(false, true, false, false, true);
 			Container chest = chestWith(bundleOf(), new ItemStack(Items.DIRT));
 			helper.assertTrue(accepts(golemCarrying(helper, Items.DIRT), chest), "an empty bundle does not switch on bundle only mode");
 			helper.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void vanillaModeDisablesEverything(GameTestHelper helper) throws Exception {
 		try {
-			TidyGolemConfig.set(true, true, true, true);
+			TidyGolemConfig.set(true, true, true, true, true);
 			Container chest = chestWith(bundleOf(Items.OAK_LOG), new ItemStack(Items.DIRT));
 			helper.assertFalse(accepts(golemCarrying(helper, Items.OAK_LOG), chest), "bundle contents no longer count in vanilla mode");
 			helper.assertTrue(accepts(golemCarrying(helper, Items.DIRT), chest), "loose items count as in vanilla, even with bundle only mode saved");
 			helper.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 }

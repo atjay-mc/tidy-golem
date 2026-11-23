@@ -39,21 +39,21 @@ public class TidyGolemMoreGameTests {
 	@GameTest(maxTicks = 20)
 	public void severalBundlesAllCount(GameTestHelper h) throws Exception {
 		try {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 			Container chest = chestWith(bundleOf(Items.OAK_LOG), bundleOf(Items.STONE, Items.DIRT));
 			h.assertTrue(accepts(golemCarrying(h, Items.OAK_LOG), chest), "item of the first bundle");
 			h.assertTrue(accepts(golemCarrying(h, Items.DIRT), chest), "item of the second bundle");
 			h.assertFalse(accepts(golemCarrying(h, Items.SAND), chest), "item in no bundle");
 			h.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void largeBundleContentsAllCount(GameTestHelper h) throws Exception {
 		try {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 			// like an enlarged bundle (Bundle Upgrade): many entries in the same vanilla component
 			Container chest = chestWith(bundleOf(Items.OAK_LOG, Items.STONE, Items.DIRT, Items.SAND, Items.GRAVEL, Items.COBBLESTONE,
 				Items.BIRCH_LOG, Items.SPRUCE_LOG, Items.GLASS, Items.CLAY_BALL));
@@ -61,25 +61,25 @@ public class TidyGolemMoreGameTests {
 			h.assertTrue(accepts(golemCarrying(h, Items.OAK_LOG), chest), "the first entry counts");
 			h.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void emptyContainerIsNotHandledByTheMod(GameTestHelper h) throws Exception {
 		try {
-			TidyGolemConfig.set(false, true, false, false);
+			TidyGolemConfig.set(false, true, false, false, true);
 			h.assertFalse(accepts(golemCarrying(h, Items.OAK_LOG), chestWith()), "an empty container has nothing to match (vanilla accepts it elsewhere)");
 			h.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void worksOnRealBarrels(GameTestHelper h) throws Exception {
 		try {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 			BlockPos pos = new BlockPos(1, 2, 1);
 			h.setBlock(pos, Blocks.BARREL);
 			BarrelBlockEntity barrel = h.getBlockEntity(pos, BarrelBlockEntity.class);
@@ -88,24 +88,24 @@ public class TidyGolemMoreGameTests {
 			h.assertFalse(accepts(golemCarrying(h, Items.STONE), barrel), "other items don't");
 			h.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 
 	@GameTest(maxTicks = 20)
 	public void configIsWrittenToTheFile(GameTestHelper h) throws Exception {
 		try {
-			TidyGolemConfig.set(true, true, true, true);
+			TidyGolemConfig.set(true, true, true, true, true);
 			String json = Files.readString(FabricLoader.getInstance().getConfigDir().resolve("tidygolem.json"));
 			h.assertTrue(json.contains("\"vanillaMode\":true"), "vanillaMode saved");
 			h.assertTrue(json.contains("\"mode\":\"strict\""), "strict mode saved");
 			h.assertTrue(json.contains("\"golemsUseBarrels\":true") && json.contains("\"golemsUseShulkerBoxes\":true"), "barrel and shulker switches saved");
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 			json = Files.readString(FabricLoader.getInstance().getConfigDir().resolve("tidygolem.json"));
 			h.assertTrue(json.contains("\"vanillaMode\":false") && json.contains("\"mode\":\"add\"") && json.contains("\"golemsUseBarrels\":false") && json.contains("\"golemsUseShulkerBoxes\":false"), "defaults saved");
 			h.succeed();
 		} finally {
-			TidyGolemConfig.set(false, false, false, false);
+			TidyGolemConfig.set(false, false, false, false, true);
 		}
 	}
 }
