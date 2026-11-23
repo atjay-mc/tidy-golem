@@ -3,7 +3,7 @@
 //   node scripts/prepare-client.mjs           keep the existing worlds in run/saves
 //   node scripts/prepare-client.mjs --fresh   delete run/saves first, so you start with no worlds
 //   node scripts/prepare-client.mjs --new-world [world] --run
-//       duplicates a dev world into run/saves/tw_<minecraft_version> (for example tw_26.4-snapshot-9) and then
+//       duplicates a dev world into run/saves/tw_<minecraft_version> (for example tw_26.3) and then
 //       starts the client. A new Minecraft version upgrades a world for good, so the copy is the one to open. The world to
 //       copy is `world` (a folder name in run/saves), or the most recently played one when no name is given. The original is
 //       never touched and an existing copy is never overwritten. The copy has the same name in the world list as its folder. With no world to copy, nothing is created: make a new one in the game.
@@ -15,6 +15,15 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 const dir = 'run';
 const args = process.argv.slice(2);
 
+/** An NBT tag header as bytes: the tag type, the name length (2 bytes) and the name. */
+const tag = (type, name) => Buffer.concat([Buffer.from([type, 0, name.length]), Buffer.from(name)]);
+
+/** Where the 2 byte length of the first string tag called `name` starts (at or after `from`), or -1. */
+function stringAt(nbt, name, from = 0) {
+  const at = nbt.indexOf(tag(8, name), from);
+  return at < 0 ? -1 : at + 3 + name.length;
+}
+
 /**
  * Sets the world's display name (the "LevelName" string in level.dat) so the world list shows the same name as the folder.
  * level.dat is gzipped NBT, and a string is a length plus bytes with nothing else depending on its size, so the one
@@ -23,10 +32,8 @@ const args = process.argv.slice(2);
 function setLevelName(world, name) {
   const file = `${world}/level.dat`;
   const nbt = gunzipSync(readFileSync(file));
-  const key = Buffer.concat([Buffer.from([8, 0, 9]), Buffer.from('LevelName')]); // string tag, 9 character name
-  const at = nbt.indexOf(key);
-  if (at < 0 || nbt.indexOf(key, at + 1) >= 0) return false;
-  const lengthAt = at + key.length;
+  const lengthAt = stringAt(nbt, 'LevelName');
+  if (lengthAt < 0 || nbt.indexOf(tag(8, 'LevelName'), lengthAt) >= 0) return false;
   const oldLength = nbt.readUInt16BE(lengthAt);
   const value = Buffer.from(name, 'utf8');
   const length = Buffer.alloc(2);
@@ -35,33 +42,14 @@ function setLevelName(world, name) {
   return true;
 }
 
-/** Reads gzipped NBT into plain objects: compounds and strings are kept, every other tag is skipped (we only need Data.Version.Name). */
-function readNbt(buffer) {
-  let at = 0;
-  const string = () => { const length = buffer.readUInt16BE(at); at += 2; const text = buffer.toString('utf8', at, at + length); at += length; return text; };
-  const payload = (type) => {
-    switch (type) {
-      case 1: at += 1; return null;
-      case 2: at += 2; return null;
-      case 3: case 5: at += 4; return null;
-      case 4: case 6: at += 8; return null;
-      case 7: at += 4 + buffer.readInt32BE(at); return null;
-      case 8: return string();
-      case 9: { const item = buffer[at++]; const count = buffer.readInt32BE(at); at += 4; for (let i = 0; i < count; i++) payload(item); return null; }
-      case 10: { const compound = {}; for (;;) { const tag = buffer[at++]; if (tag === 0) return compound; const name = string(); compound[name] = payload(tag); } }
-      case 11: at += 4 + 4 * buffer.readInt32BE(at); return null;
-      case 12: at += 4 + 8 * buffer.readInt32BE(at); return null;
-      default: throw new Error(`unknown NBT tag ${type}`);
-    }
-  };
-  const root = buffer[at++];
-  string(); // the root name is empty
-  return payload(root);
-}
-
-/** The Minecraft version that last saved the world (Data.Version.Name in level.dat), or undefined if it cannot be read. */
+/** The Minecraft version that last saved the world (the "Name" string inside the "Version" compound of level.dat), or undefined if it cannot be read. */
 function levelVersion(world) {
-  try { return readNbt(gunzipSync(readFileSync(`${world}/level.dat`)))?.Data?.Version?.Name; } catch { return undefined; }
+  try {
+    const nbt = gunzipSync(readFileSync(`${world}/level.dat`));
+    const version = nbt.indexOf(tag(10, 'Version'));
+    const at = version < 0 ? -1 : stringAt(nbt, 'Name', version);
+    return at < 0 ? undefined : nbt.toString('utf8', at + 2, at + 2 + nbt.readUInt16BE(at));
+  } catch { return undefined; }
 }
 
 /** Duplicates `requested` (or the newest world) as tw_<version>. Returns false if the named world does not exist. */
