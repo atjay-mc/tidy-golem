@@ -75,3 +75,9 @@ Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen w
 - [x] Copper chests as pick-up sources still work, and a golem picks up only from copper chests as in vanilla.
 - [x] Switching "Golems use barrels" / "Golems use shulker boxes" OFF makes golems ignore them again, with no restart.
 - [ ] No mixin errors in the log at startup or while golems work.
+
+## Minecraft 26.4 (Pre-Release 1)
+
+Mod Menu `22.0.0-alpha.7` was built for snapshot 9 (there is no Pre-Release 1 build yet).
+
+- [x] Every item in the snapshot 9 list above passes again on Pre-Release 1, including no mixin errors and Mod Menu loading.

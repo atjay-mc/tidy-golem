@@ -16,7 +16,7 @@ Notes for people who build, test or change the mod. Players want the [README](..
 | `lint:fast` | only the JSON / metadata checks |
 | `client` | `./gradlew runClient` (Mod Menu is loaded; the shared dev-only `dev_util` mod (the `../dev_util` folder) starts the client at GUI scale 5 and makes the world always noon with time frozen) |
 | `client:fresh` | the same, after deleting the dev worlds in `run/saves` |
-| `client:new-world` | the same, after duplicating a dev world to `run/saves/tw_<minecraft_version>` (for example `tw_26.3`). `npm run client:new-world -- <world>` copies that world from `run/saves`; with no name it copies the most recently played one. The copy's name in the world list is the same as its folder (`tw_26.3`). A new Minecraft version upgrades a world for good, so open the copy: the original is untouched and no second copy is made when a world for that version already exists (the `tw_<version>` folder, or any world already saved by that version): it just says so. The version saved in the copy stays the original's until the game opens it. With no world to copy, nothing is created: make a new one in the game |
+| `client:new-world` | the same, after duplicating a dev world to `run/saves/tw_<minecraft_version>` (for example `tw_26.4-pre-1`). `npm run client:new-world -- <world>` copies that world from `run/saves`; with no name it copies the most recently played one. The copy's name in the world list is the same as its folder (`tw_26.4-pre-1`). A new Minecraft version upgrades a world for good, so open the copy: the original is untouched and no second copy is made when a world for that version already exists (the `tw_<version>` folder, or any world already saved by that version): it just says so. The version saved in the copy stays the original's until the game opens it. With no world to copy, nothing is created: make a new one in the game |
 | `server` | `./gradlew runServer` |
 | `release:dry` | shows the version CI would release next |
 
@@ -27,7 +27,7 @@ CI decides the version and publishes the release; you only write commit messages
 - `.github/workflows/release.yml` runs on every push to `main`: lint, game tests, build (the jar is kept as a workflow artifact). Then it plans a release from the commit messages since the last tag:
   - `feat!:` (or a `BREAKING CHANGE` line in the body) is a **major** release, `feat:` is **minor**, `fix:` / `perf:` / `revert:` is **patch**.
   - `docs:`, `chore:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` alone make **no release**.
-  - A release bumps `gradle.properties`, writes the `CHANGELOG.md` entry, commits `chore(release): vX.Y.Z [skip ci]`, tags it, and publishes a GitHub Release with the jar attached. The Minecraft suffix (`+26.3`) is part of the file name, not of the bump.
+  - A release bumps `gradle.properties`, writes the `CHANGELOG.md` entry, commits `chore(release): vX.Y.Z [skip ci]`, tags it, and publishes a GitHub Release with the jar attached. The Minecraft suffix (`+26.4`) is part of the file name, not of the bump.
   - With no tag yet, the version already in `gradle.properties` is released as is.
 - Force a bump: Actions > Release > Run workflow > `patch`, `minor` or `major`.
 - `.github/workflows/ci.yml` runs lint, tests and build on pull requests and branches other than `main`.
