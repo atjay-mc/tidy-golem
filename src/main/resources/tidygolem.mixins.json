@@ -8,7 +8,8 @@
 		"ShulkerBoxOpenersMixin",
 		"CopperGolemMixin",
 		"TransportItemsMemoryMixin",
-		"TransportItemsPauseMixin"
+		"TransportItemsPauseMixin",
+		"TransportItemsSeparateMixin"
 	],
 	"injectors": { "defaultRequire": 1 }
 }

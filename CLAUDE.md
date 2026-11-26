@@ -6,8 +6,8 @@ Fabric mod (`dev.tidygolem`, formerly Bundle References): copper golems get tidi
 
 - `src/main/java/dev/tidygolem/`
   - `TidyGolem`: entrypoint that only registers `/tidygolem golem clear|refresh|pause|zones|resume` (`TidyGolemCommand`) and loads/drops the pause zones (`TidyGolemZones`) on server start/stop. All behaviour lives in the mixins, so removing the mod is safe. `GolemMemory`: the per-golem memory interface the mixins share.
-  - `TidyGolemConfig`: settings in `config/tidygolem.json` (`vanillaMode`, `mode` = `add` or `strict`, `golemsUseBarrels`, `golemsUseShulkerBoxes`, `golemMemory`).
-  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there", plus the bundle-only mode), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem), `CopperGolemMixin` and `TransportItemsMemoryMixin` (golem memory), `TransportItemsPauseMixin` (golems inside a pause zone do no work). Registered in `src/main/resources/tidygolem.mixins.json`.
+  - `TidyGolemConfig`: settings in `config/tidygolem.json` (`vanillaMode`, `golemsUseBarrels`, `golemsUseShulkerBoxes`, `golemMemory`, `golemsSeparateBundlesAndShulkerBoxes`).
+  - `mixin/`: `TransportItemsBetweenContainersMixin` (bundle contents count as "already there"; a filled shulker box in a container is a strict allow-list, except for a carried shulker box), `TransportItemsSeparateMixin` (optional: golems put bundles and shulker boxes only into empty containers), `GolemContainerTargetsMixin` (optional barrel and shulker box targets), `ShulkerBoxOpenersMixin` (closes the lid after a golem), `CopperGolemMixin` and `TransportItemsMemoryMixin` (golem memory), `TransportItemsPauseMixin` (golems inside a pause zone do no work). Registered in `src/main/resources/tidygolem.mixins.json`.
 - `src/client/java/dev/tidygolem/client/`: `TidyGolemModMenu` and `TidyGolemConfigScreen` (Mod Menu screen; edits the config live in singleplayer, read-only on a server).
 - `src/gametest/java/dev/tidygolem/test/`: `TidyGolemGameTests`, `TidyGolemMoreGameTests`, `TidyGolemMemoryGameTests` (golem memory, bundle labels, clear and refresh commands, pause zones).
 - `scripts/` and `.github/workflows/`: `lint`, `prepare-client`, `release`, `prerelease`; `ci`, `release`, `prerelease`.
@@ -15,7 +15,7 @@ Fabric mod (`dev.tidygolem`, formerly Bundle References): copper golems get tidi
 ## Rules for changes
 
 - **Vanilla mode must stay a full off switch.** Every hook has to return to vanilla behaviour at once when it is on.
-- **The golem must never put items into a bundle.** Bundles are only read, and only bundles lying directly in the container count (not a bundle inside a shulker box inside a chest).
+- **The golem must never put items into a bundle or an item shulker box.** They are only read, and only bundles and shulker boxes lying directly in the container count, one level deep (the items inside a shulker box in a chest count; a bundle inside that shulker box does not). A bundle only adds to what the container accepts; a filled shulker box restricts it to the shulker boxes' items. A placed shulker box as the destination is never strict: only bundles count in it. The delivery check and `GolemMemory.labelsOf` must agree on all this.
 - **Don't touch hopper or inventory internals.** The mod is deliberately independent of Lithium. Hook the golem logic only.
 - **A new setting touches several places:** `TidyGolemConfig`, the config screen, `lang/en_us.json`, the README settings table and JSON example, the checklist.
 - **Compatibility:** works with Bundle Upgrade (it reads the `bundle_contents` component) and with Slot Control. Don't break either.

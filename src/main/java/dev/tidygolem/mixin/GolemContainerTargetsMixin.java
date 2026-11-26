@@ -1,5 +1,6 @@
 package dev.tidygolem.mixin;
 
+import dev.tidygolem.GolemMemory;
 import dev.tidygolem.TidyGolemConfig;
 import java.util.Optional;
 import java.util.Set;
@@ -49,10 +50,16 @@ public abstract class GolemContainerTargetsMixin {
 			|| (TidyGolemConfig.shulkerBoxes() && be instanceof ShulkerBoxBlockEntity);
 	}
 
-	/** A barrel / shulker box is a valid DESTINATION (a golem carrying something), never a pick-up source. */
+	/**
+	 * A barrel / shulker box is a valid DESTINATION (a golem carrying something), never a pick-up source. A placed shulker box
+	 * is none for a carried shulker box: vanilla's put-down would nest it, which the game otherwise forbids. Searches,
+	 * remembered targets and the check during the walk all ask here.
+	 */
 	@Inject(method = "isWantedBlock", at = @At("RETURN"), cancellable = true)
 	private void tidygolem$wantExtraDestinations(PathfinderMob mob, BlockState block, CallbackInfoReturnable<Boolean> cir) {
-		if (!cir.getReturnValue() && !mob.getMainHandItem().isEmpty() && tidygolem$extraType(block)) cir.setReturnValue(true);
+		if (cir.getReturnValue() || mob.getMainHandItem().isEmpty() || !tidygolem$extraType(block)) return;
+		if (block.getBlock() instanceof ShulkerBoxBlock && GolemMemory.isShulkerBox(mob.getMainHandItem())) return;
+		cir.setReturnValue(true);
 	}
 
 	/** Vanilla's "blocked" test is for chests (a solid block above, a sitting cat); it would wrongly reject barrels. */
@@ -66,6 +73,7 @@ public abstract class GolemContainerTargetsMixin {
 	private void tidygolem$searchExtraTargets(ServerLevel level, PathfinderMob body,
 			CallbackInfoReturnable<Optional<TransportItemsBetweenContainers.TransportItemTarget>> cir) {
 		if (TidyGolemConfig.vanilla() || body.getMainHandItem().isEmpty()) return; // only deliveries
+		if (TidyGolemConfig.keepsApart(body.getMainHandItem())) return; // TransportItemsSeparateMixin does that whole search
 		if (!TidyGolemConfig.barrels() && !TidyGolemConfig.shulkerBoxes()) return;
 		AABB area = getTargetSearchArea(body);
 		Set<GlobalPos> visited = getVisitedPositions(body), unreachable = getUnreachablePositions(body);
