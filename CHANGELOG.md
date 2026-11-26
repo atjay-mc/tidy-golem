@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0 (2026-11-26)
+
+### Added
+- add a setting so golems put bundles and shulker boxes only into empty chests
+- clear or refresh the golem memory of a single item
+- remove the old /bundlerefs command, use /tidygolem (BREAKING)
+- golems read shulker boxes stored in chests as strict labels, and Bundle only mode is removed (BREAKING)
+
+### Fixed
+- golems no longer nest shulker boxes or lose track of full or double overflow chests
+- golems no longer take over an emptied or temporarily labelled chest
+
 ## 2.0.0 (2026-11-23)
 
 ### Added
