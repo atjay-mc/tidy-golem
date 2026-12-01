@@ -39,24 +39,20 @@ public final class TidyGolemZones {
 	public static void load(MinecraftServer server) {
 		ZONES.clear();
 		file = server.getWorldPath(LevelResource.DATA).resolve("tidygolem_zones.json");
-		// Zones saved before the rename (1.1.0 and earlier) are read from the old file name once, then saved under the new one.
-		Path source = Files.exists(file) ? file : server.getWorldPath(LevelResource.DATA).resolve("bundlerefs_zones.json");
 		try {
-			if (!Files.exists(source)) return;
-			for (JsonElement e : JsonParser.parseString(Files.readString(source)).getAsJsonArray()) {
+			if (!Files.exists(file)) return;
+			for (JsonElement e : JsonParser.parseString(Files.readString(file)).getAsJsonArray()) {
 				try { // a bad entry is skipped on its own, so it cannot take the other zones with it
 					JsonObject o = e.getAsJsonObject();
 					ZONES.add(new Zone(o.get("name").getAsString(), o.get("dimension").getAsString(),
 						o.get("x").getAsDouble(), o.get("y").getAsDouble(), o.get("z").getAsDouble(), o.get("radius").getAsInt()));
 				} catch (Exception bad) {
-					LOGGER.warn("Skipping an unreadable pause zone in {}", source, bad);
+					LOGGER.warn("Skipping an unreadable pause zone in {}", file, bad);
 				}
 			}
-			// Even with no zones left: the new file then exists, so the old one is not read (and its bad entries not reported) again.
-			if (source != file) save();
 		} catch (Exception ex) {
 			ZONES.clear(); // the file as a whole is unreadable: start without zones
-			LOGGER.warn("Could not read the pause zones in {}", source, ex);
+			LOGGER.warn("Could not read the pause zones in {}", file, ex);
 		}
 	}
 
