@@ -58,11 +58,6 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 - [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
 - [x] Remove the mod: golems behave like vanilla, no errors.
 
-## Rename (Bundle References to Tidy Golem)
-- [x] Start the game with a 1.1.0 `config/bundlerefs.json` and no `config/tidygolem.json`: the settings carry over and `config/tidygolem.json` is written. With both files, the new one wins.
-- [x] Open a world saved by 1.1.0 (use `npm run client:new-world` for a copy) with golems that had memory and pause zones: the golems still go to their remembered chests, and `/tidygolem golem zones` lists the old zones. After a save, `data/tidygolem_zones.json` exists.
-- [x] Mod Menu lists "Tidy Golem" with its settings screen, and `/tidygolem golem ...` works. The old `/bundlerefs` command no longer exists (unknown command, not in tab completion).
-
 ## Minecraft 26.4 (snapshot 9)
 
 Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen was reworked for the new GUI API and Mod Menu is now `22.0.0-alpha.7`.
@@ -70,7 +65,7 @@ Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen w
 - [x] Mod Menu > Tidy Golem opens: background, header and footer separators, five rows with ON/OFF switches and Done. At GUI scale 5 nothing overlaps, and the same after resizing the window.
 - [x] Vanilla mode ON greys out the other four switches; OFF re-enables them. Changes apply immediately in singleplayer and are saved in `config/tidygolem.json`. Connected to another server, the switches are read-only with the note.
 - [x] Golem delivery: into a chest with a bundle (never into the bundle), a chest with a filled shulker box (only its items), "Separate bundles and boxes" ON (only into empty chests), Vanilla mode, and a golem carrying an unrelated item does not choose that chest.
-- [x] Commands: `/tidygolem golem clear item <item>` and `refresh item <item>` work with item tab completion, `resume` offers the zone names, and `/bundlerefs` is unknown.
+- [x] Commands: `/tidygolem golem clear item <item>` and `refresh item <item>` work with item tab completion, and `resume` offers the zone names.
 - [x] Barrels and placed shulker boxes as destinations (switches ON): delivery works, lids close again afterwards, and a block above a barrel does not stop the golem.
 - [x] Copper chests as pick-up sources still work, and a golem picks up only from copper chests as in vanilla.
 - [x] Switching "Golems use barrels" / "Golems use shulker boxes" OFF makes golems ignore them again, with no restart.

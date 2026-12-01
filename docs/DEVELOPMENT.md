@@ -45,11 +45,3 @@ Seven mixins, all on the server side of the game, plus one command:
 - `TransportItemsPauseMixin` makes a golem inside any zone refuse to start the transport behaviour (`checkExtraStartConditions`) and stop it (`canStillUse`), like a leashed golem. Pausing depends only on where the golem is, nothing is stored on it. Vanilla mode ignores the zones.
 
 Vanilla mode makes every hook return to vanilla at once. Settings (including `golemMemory`, default on) live in `config/tidygolem.json` (`TidyGolemConfig`); the Mod Menu screen (`src/client`) edits it live in singleplayer. Only the command is registered, and nothing is saved besides the golem memory data and the pause zones file (which the game never reads), so removing the mod is safe, and no hopper or inventory internals are touched, so Lithium is not involved.
-
-## The rename (Bundle References to Tidy Golem)
-The mod was called Bundle References (id `bundlerefs`, 1.1.0 and earlier). The id, package, classes, command, config file and saved keys are now `tidygolem`. To keep existing setups working, three places still read the old names once:
-- `TidyGolemConfig`: `config/bundlerefs.json` when there is no `config/tidygolem.json`, then saves the new file.
-- `TidyGolemZones`: `data/bundlerefs_zones.json` in a world when there is no `data/tidygolem_zones.json`, then saves the new file.
-- `CopperGolemMixin`: the `bundlerefs_memory` and `bundlerefs_overflow` keys in a golem's data when the new keys are missing; the next save writes only the new ones.
-
-`fabric.mod.json` has `"provides": ["bundlerefs"]`, so mods that depend on the old id still load. The old `/bundlerefs` command alias has been removed. `golemDataSavedBeforeTheRenameStillLoads` (a game test) covers the golem keys; the config and zone fallbacks read real files, so they are checklist items. All of these can be removed in a later major version.

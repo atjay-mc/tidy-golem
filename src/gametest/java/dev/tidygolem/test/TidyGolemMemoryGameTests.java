@@ -27,10 +27,6 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.level.storage.TagValueInput;
-import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.PathfinderMob;
@@ -55,31 +51,6 @@ public class TidyGolemMemoryGameTests {
 		memory.tidygolem$memory().put(Items.STONE, a);
 		h.assertTrue(b.equals(memory.tidygolem$memory().get(Items.OAK_LOG)), "one container per item type");
 		h.assertTrue(a.equals(memory.tidygolem$memory().get(Items.STONE)), "other item types are independent");
-		h.succeed();
-	}
-
-	/** Golem data saved by 1.1.0 and earlier used the keys bundlerefs_memory / bundlerefs_overflow; they still have to load. */
-	@GameTest(maxTicks = 20)
-	public void golemDataSavedBeforeTheRenameStillLoads(GameTestHelper h) {
-		GlobalPos home = GlobalPos.of(h.getLevel().dimension(), new BlockPos(1, 2, 3));
-		GlobalPos spill = GlobalPos.of(h.getLevel().dimension(), new BlockPos(4, 5, 6));
-		PathfinderMob saved = golemCarrying(h, Items.OAK_LOG);
-		((GolemMemory) saved).tidygolem$memory().put(Items.OAK_LOG, home);
-		((GolemMemory) saved).tidygolem$overflow().put(Items.DIRT, spill);
-		TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, h.getLevel().registryAccess());
-		saved.saveWithoutId(output);
-		CompoundTag tag = output.buildResult();
-		h.assertTrue(tag.contains("tidygolem_memory") && tag.contains("tidygolem_overflow"), "a golem saves under the new keys");
-		// make it look like old data: the same content under the old keys only
-		tag.put("bundlerefs_memory", tag.get("tidygolem_memory"));
-		tag.put("bundlerefs_overflow", tag.get("tidygolem_overflow"));
-		tag.remove("tidygolem_memory");
-		tag.remove("tidygolem_overflow");
-
-		PathfinderMob loaded = h.spawnWithNoFreeWill(EntityTypes.COPPER_GOLEM, new BlockPos(1, 1, 1));
-		loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
-		h.assertTrue(home.equals(((GolemMemory) loaded).tidygolem$memory().get(Items.OAK_LOG)), "the old memory key still loads");
-		h.assertTrue(spill.equals(((GolemMemory) loaded).tidygolem$overflow().get(Items.DIRT)), "the old overflow key still loads");
 		h.succeed();
 	}
 

@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * Lets copper golems deliver into barrels and placed shulker boxes (vanilla: only chests and trapped chests, and the
  * target search only looks at chest block entities). Pick-up stays at copper chests; only the DELIVERY side is widened,
- * and each container type has its own switch. The delivery check itself (bundle references) is in the other mixin.
+ * and each container type has its own switch. The delivery check itself (bundle labels) is in the other mixin.
  */
 @Mixin(TransportItemsBetweenContainers.class)
 public abstract class GolemContainerTargetsMixin {

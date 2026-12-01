@@ -1,15 +1,13 @@
 # Tidy Golem
 
-Tidier copper golems. Put a bundle in a chest, put the items you want in the bundle, and copper golems deliver those items to that chest. Golems also remember where each item goes (and where the leftovers go), can use barrels and shulker boxes, and you can reset or pause them with a few commands. No new blocks or items.
-
-> Formerly **Bundle References**. The old config file and the saved golem data and pause zones are read once and carried over, and the command is now `/tidygolem` (the old `/bundlerefs` command has been removed, so update any command blocks or functions that use it). The old mod id is still provided, so mods or modpacks that depend on `bundlerefs` keep loading.
+Tidier copper golems. Put a bundle or a shulker box in a chest, put the items you want in it, and copper golems deliver those items to that chest. Golems also remember where each item goes (and where the leftovers go), can use barrels and placed shulker boxes, and you can reset or pause them with a few commands. No new blocks or items.
 
 ## How it works
-In vanilla, a copper golem carrying an item only delivers it to a chest that is empty or already holds that item. With this mod, **the items inside a bundle count as "already there"**. So a bundle in a chest works as a label for what that chest is for, even when the chest itself is empty.
+In vanilla, a copper golem carrying an item only delivers it to a chest that is empty or already holds that item. With this mod, **the items inside a bundle or a shulker box count as "already there"**. So a bundle or shulker box in a chest works as a label for what that chest is for, even when the chest itself is empty. A bundle is a soft label; a shulker box is a strict one (see below).
 
-- The golem still puts the items into the chest's normal slots, **never into the bundle**.
-- Only bundles lying directly in the container count. Matching is by item type, like vanilla.
-- A bundle with several item types labels all of them.
+- The golem still puts the items into the chest's normal slots, **never into the bundle or shulker box**.
+- Only bundles and shulker boxes lying directly in the container count. Matching is by item type, like vanilla.
+- A bundle or shulker box with several item types labels all of them.
 
 ### Shulker boxes: strict labels
 A filled shulker box stored in a chest or barrel is a **strict** label: golems deliver there **only** what the shulker box holds. Bundles are cheap and give the simple rule; shulker boxes come later in the game and give the strict one, chosen per chest.
