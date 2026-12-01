@@ -8,9 +8,9 @@
 	"authors": ["1atharvad"],
 	"license": "MIT",
 	"contact": {
-		"homepage": "https://github.com/adjay-mc/tidy-golem",
-		"sources": "https://github.com/adjay-mc/tidy-golem",
-		"issues": "https://github.com/adjay-mc/tidy-golem/issues"
+		"homepage": "https://github.com/atjay-mc/tidy-golem",
+		"sources": "https://github.com/atjay-mc/tidy-golem",
+		"issues": "https://github.com/atjay-mc/tidy-golem/issues"
 	},
 	"icon": "assets/tidygolem/icon.png",
 	"environment": "*",
