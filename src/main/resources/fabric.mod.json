@@ -1,10 +1,9 @@
 {
 	"schemaVersion": 1,
 	"id": "tidygolem",
-	"provides": ["bundlerefs"],
 	"version": "${version}",
 	"name": "Tidy Golem",
-	"description": "Tidier copper golems: a bundle in a chest labels what belongs there, golems remember where each item goes and where the leftovers go, can deliver into barrels and shulker boxes, and can be reset or paused with commands. Adds no blocks or items.",
+	"description": "Tidier copper golems: a bundle or shulker box in a chest labels what belongs there, golems remember where each item goes and where the leftovers go, can deliver into barrels and shulker boxes, and can be reset or paused with commands. Adds no blocks or items.",
 	"authors": ["1atharvad"],
 	"license": "MIT",
 	"contact": {

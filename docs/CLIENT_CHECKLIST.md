@@ -57,8 +57,3 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 ## Other mods
 - [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
 - [x] Remove the mod: golems behave like vanilla, no errors.
-
-## Rename (Bundle References to Tidy Golem)
-- [x] Start the game with a 1.1.0 `config/bundlerefs.json` and no `config/tidygolem.json`: the settings carry over and `config/tidygolem.json` is written. With both files, the new one wins.
-- [x] Open a world saved by 1.1.0 (use `npm run client:new-world` for a copy) with golems that had memory and pause zones: the golems still go to their remembered chests, and `/tidygolem golem zones` lists the old zones. After a save, `data/tidygolem_zones.json` exists.
-- [x] Mod Menu lists "Tidy Golem" with its settings screen, and `/tidygolem golem ...` works. The old `/bundlerefs` command no longer exists (unknown command, not in tab completion).

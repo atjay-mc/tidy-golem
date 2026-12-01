@@ -1,6 +1,6 @@
 # Tidy Golem
 
-Fabric mod (`dev.tidygolem`, formerly Bundle References): copper golems get tidier. Bundles inside a container act as labels for what that container is for, golems remember where each item goes (and their overflow chest), and `/tidygolem golem ...` commands clear, refresh or pause them. Server-side only; no blocks, items or registry entries. Players read [README.md](README.md); developers read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), which explains each mixin. Don't duplicate that here.
+Fabric mod (`dev.tidygolem`): copper golems get tidier. Bundles and shulker boxes inside a container act as labels for what that container is for, golems remember where each item goes (and their overflow chest), and `/tidygolem golem ...` commands clear, refresh or pause them. Server-side only; no blocks, items or registry entries. Players read [README.md](README.md); developers read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), which explains each mixin. Don't duplicate that here.
 
 ## Where things are
 

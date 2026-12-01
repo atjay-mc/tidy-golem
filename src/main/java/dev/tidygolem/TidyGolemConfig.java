@@ -22,15 +22,12 @@ import org.slf4j.LoggerFactory;
 public final class TidyGolemConfig {
 	private static final Logger LOGGER = LoggerFactory.getLogger("tidygolem");
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("tidygolem.json");
-	/** The file this mod used before it was renamed (1.1.0 and earlier): read once when there is no new file, then saved under the new name. */
-	private static final Path OLD_FILE = FabricLoader.getInstance().getConfigDir().resolve("bundlerefs.json");
 	private static volatile boolean vanilla, barrels, shulkerBoxes, separatePacked, memory = true;
 
 	static {
 		try {
-			Path source = Files.exists(FILE) ? FILE : OLD_FILE;
-			if (Files.exists(source)) {
-				JsonObject o = JsonParser.parseString(Files.readString(source)).getAsJsonObject();
+			if (Files.exists(FILE)) {
+				JsonObject o = JsonParser.parseString(Files.readString(FILE)).getAsJsonObject();
 				vanilla = o.has("vanillaMode") && o.get("vanillaMode").getAsBoolean();
 				barrels = o.has("golemsUseBarrels") && o.get("golemsUseBarrels").getAsBoolean();
 				shulkerBoxes = o.has("golemsUseShulkerBoxes") && o.get("golemsUseShulkerBoxes").getAsBoolean();
@@ -40,13 +37,13 @@ public final class TidyGolemConfig {
 				if (wasBundleOnly) {
 					LOGGER.warn("Bundle only mode has been removed: chests with a bundle accept their loose items again. For a chest that takes only listed items, put a filled shulker box in it.");
 				}
-				// Carries old settings over to the new file; saving also drops the removed "mode" entry, so the warning shows once.
-				if (source == OLD_FILE || wasBundleOnly) save();
+				// Saving drops the removed "mode" entry, so the warning shows once.
+				if (wasBundleOnly) save();
 			} else {
 				save();
 			}
 		} catch (Exception e) {
-			// Unreadable file: keep the defaults, and say why (the old file is left as it is so it can be fixed by hand).
+			// Unreadable file: keep the defaults, and say why (the file is left as it is so it can be fixed by hand).
 			LOGGER.warn("Could not read the Tidy Golem config, using the defaults", e);
 		}
 	}

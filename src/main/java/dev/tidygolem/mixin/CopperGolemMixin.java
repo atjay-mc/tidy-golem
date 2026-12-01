@@ -30,8 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Golem memory storage: item type -> the container it belongs in, item type -> the overflow chest it goes to, and item
  * type -> every chest that has been its overflow chest.
  * Saved in the golem's own data under "tidygolem_memory", "tidygolem_overflow" and "tidygolem_past_overflow" (an
- * unreadable or unknown entry just means the golem starts with that part empty). The keys of 1.1.0 and earlier ("bundlerefs_memory", "bundlerefs_overflow")
- * are still read when the new ones are missing. A player who sneaks and right-clicks with both hands empty clears it all.
+ * unreadable or unknown entry just means the golem starts with that part empty). A player who sneaks and right-clicks with both hands empty clears it all.
  * All behaviour that uses the memory is in {@link TransportItemsMemoryMixin}.
  */
 @Mixin(CopperGolem.class)
@@ -39,7 +38,6 @@ public abstract class CopperGolemMixin implements GolemMemory {
 	@Unique private static final String KEY = "tidygolem_memory";
 	@Unique private static final Codec<Map<Item, GlobalPos>> CODEC = Codec.unboundedMap(BuiltInRegistries.ITEM.byNameCodec(), GlobalPos.CODEC);
 	@Unique private static final String OVERFLOW_KEY = "tidygolem_overflow";
-	@Unique private static final String OLD_KEY = "bundlerefs_memory", OLD_OVERFLOW_KEY = "bundlerefs_overflow";
 	@Unique private final Map<Item, GlobalPos> tidygolem$memory = new HashMap<>();
 	@Unique private final Map<Item, GlobalPos> tidygolem$overflow = new HashMap<>();
 	@Unique private static final String PAST_OVERFLOW_KEY = "tidygolem_past_overflow";
@@ -67,9 +65,8 @@ public abstract class CopperGolemMixin implements GolemMemory {
 	private void tidygolem$load(ValueInput input, CallbackInfo ci) {
 		tidygolem$memory.clear();
 		tidygolem$overflow.clear();
-		// The old keys (1.1.0 and earlier) are read when the new ones are missing; the next save writes the new ones only.
-		input.read(KEY, CODEC).or(() -> input.read(OLD_KEY, CODEC)).ifPresent(tidygolem$memory::putAll);
-		input.read(OVERFLOW_KEY, CODEC).or(() -> input.read(OLD_OVERFLOW_KEY, CODEC)).ifPresent(tidygolem$overflow::putAll);
+		input.read(KEY, CODEC).ifPresent(tidygolem$memory::putAll);
+		input.read(OVERFLOW_KEY, CODEC).ifPresent(tidygolem$overflow::putAll);
 		tidygolem$pastOverflow.clear();
 		input.read(PAST_OVERFLOW_KEY, PAST_CODEC).ifPresent(tidygolem$pastOverflow::putAll);
 		// data from before the history existed: the overflow chests it knows are the first entries
