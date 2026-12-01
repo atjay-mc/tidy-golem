@@ -69,7 +69,7 @@ Each copper golem also remembers, for every item type, the container it last del
 
 ## Install
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer and [Fabric API](https://modrinth.com/mod/fabric-api) 0.165.0 or newer for Minecraft 26.4 Pre-Release 1 (Java 25).
-2. Download the jar from the [Releases page](https://github.com/adjay-mc/tidy-golem/releases) (the file without `-sources`) and put it in your `mods` folder.
+2. Download the jar from the [Releases page](https://github.com/atjay-mc/tidy-golem/releases) (the file without `-sources`) and put it in your `mods` folder.
 3. It works on the **server** (no player needs it) and in singleplayer.
 4. Optional: [Mod Menu](https://modrinth.com/mod/modmenu) adds a settings screen.
 
@@ -97,13 +97,13 @@ Changes in Mod Menu apply immediately in singleplayer. On a dedicated server, ed
 ## Good to know
 - Works with Bundle Upgrade (bigger bundles: everything inside counts) and Lithium.
 - Only bundles and shulker boxes lying directly in the container count.
-- Works nicely with [Slot Control](https://github.com/adjay-mc/slot-control).
+- Works nicely with [Slot Control](https://github.com/atjay-mc/slot-control).
 
 ## Removing the mod
 Safe at any time. The mod only adds the memory data on each copper golem and, if you used pause zones, the file `data/tidygolem_zones.json` in the world folder. Vanilla ignores both, so golems just go back to vanilla behaviour.
 
 ## Problems
-Open an [issue](https://github.com/adjay-mc/tidy-golem/issues) with your game log and what the golem did.
+Open an [issue](https://github.com/atjay-mc/tidy-golem/issues) with your game log and what the golem did.
 
 ## FAQ
 **The golem ignores my bundle.** The bundle has to be in the container itself, and hold the item the golem carries. An empty bundle does nothing. Check that Vanilla mode is off.
