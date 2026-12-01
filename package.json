@@ -3,13 +3,13 @@
   "private": true,
   "author": "1atharvad",
   "description": "Task runner for the Tidy Golem Fabric mod (wraps Gradle and git release steps).",
-  "homepage": "https://github.com/adjay-mc/tidy-golem#readme",
+  "homepage": "https://github.com/atjay-mc/tidy-golem#readme",
   "bugs": {
-    "url": "https://github.com/adjay-mc/tidy-golem/issues"
+    "url": "https://github.com/atjay-mc/tidy-golem/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adjay-mc/tidy-golem.git"
+    "url": "git+https://github.com/atjay-mc/tidy-golem.git"
   },
   "license": "MIT",
   "directories": {
