@@ -76,3 +76,9 @@ Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen w
 Mod Menu `22.0.0-alpha.7` was built for snapshot 9 (there is no Pre-Release 1 build yet).
 
 - [x] Every item in the snapshot 9 list above passes again on Pre-Release 1, including no mixin errors and Mod Menu loading.
+
+## Minecraft 26.4 (release)
+
+Fabric API is now `0.169.3+26.4` and Mod Menu `22.0.0-rc.1`.
+
+- [ ] Every item in the snapshot 9 list above passes again on 26.4, including no mixin errors and Mod Menu loading.
