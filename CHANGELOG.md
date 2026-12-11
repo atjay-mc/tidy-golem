@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 (2026-12-11)
+
+### Added
+- update to Minecraft 26.4
+
+### Fixed
+- adapt to 26.4 snapshot API changes
+
 ## 3.0.0 (2026-11-26)
 
 ### Added
