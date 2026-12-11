@@ -105,7 +105,7 @@ public abstract class TransportItemsMemoryMixin {
 			else {
 				// Full right now: skip it for this trip but KEEP the entry, so the golem comes back once there is room again.
 				TransportItemsBetweenContainers.TransportItemTarget candidate = tidygolem$candidate(level, body, home);
-				if (candidate != null && tidygolem$hasRoom(candidate.container(), body.getMainHandItem())) { cir.setReturnValue(Optional.of(candidate)); return; }
+				if (candidate != null && tidygolem$hasRoom(candidate.getBlockEntityContainer(level), body.getMainHandItem())) { cir.setReturnValue(Optional.of(candidate)); return; }
 			}
 		}
 
@@ -114,7 +114,7 @@ public abstract class TransportItemsMemoryMixin {
 		if (tidygolem$isGone(level, spill)) { overflow.remove(carried); return; }
 		TransportItemsBetweenContainers.TransportItemTarget candidate = tidygolem$candidate(level, body, spill);
 		if (candidate == null) return; // not usable this trip (already tried, out of range, locked): keep it, vanilla searches
-		Container container = candidate.container();
+		Container container = candidate.getBlockEntityContainer(level);
 		// An overflow chest only takes the item while it is empty or holds it (vanilla's own rule); otherwise it is no overflow
 		// chest any more, unless a label is in it: that is taken to be temporary, so the entry waits. A full one is kept too:
 		// forgotten, it would count as a match once it had room again, and become the item's home.
@@ -181,7 +181,7 @@ public abstract class TransportItemsMemoryMixin {
 	private static boolean tidygolem$labelledForNow(Level level, GlobalPos pos) {
 		if (pos == null || !(level instanceof ServerLevel server) || !tidygolem$loaded(server, pos)) return false;
 		TransportItemsBetweenContainers.TransportItemTarget there = TransportItemsBetweenContainers.TransportItemTarget.tryCreatePossibleTarget(pos.pos(), level);
-		return there != null && !GolemMemory.labelsOf(there.container()).isEmpty();
+		return there != null && !GolemMemory.labelsOf(there.getBlockEntityContainer(level)).isEmpty();
 	}
 
 	/**

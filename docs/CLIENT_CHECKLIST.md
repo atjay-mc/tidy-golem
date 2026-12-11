@@ -57,3 +57,28 @@ What the headless tests (`npm test`) cannot see. Run `npm run client` (Mod Menu 
 ## Other mods
 - [x] With Lithium, Easy Shulker Boxes, Bundle Upgrade: no mixin errors; an enlarged bundle's contents all count.
 - [x] Remove the mod: golems behave like vanilla, no errors.
+
+## Minecraft 26.4 (snapshot 9)
+
+Everything above was ticked on 26.3. Re-check on snapshot 9; the config screen was reworked for the new GUI API and Mod Menu is now `22.0.0-alpha.7`.
+
+- [x] Mod Menu > Tidy Golem opens: background, header and footer separators, five rows with ON/OFF switches and Done. At GUI scale 5 nothing overlaps, and the same after resizing the window.
+- [x] Vanilla mode ON greys out the other four switches; OFF re-enables them. Changes apply immediately in singleplayer and are saved in `config/tidygolem.json`. Connected to another server, the switches are read-only with the note.
+- [x] Golem delivery: into a chest with a bundle (never into the bundle), a chest with a filled shulker box (only its items), "Separate bundles and boxes" ON (only into empty chests), Vanilla mode, and a golem carrying an unrelated item does not choose that chest.
+- [x] Commands: `/tidygolem golem clear item <item>` and `refresh item <item>` work with item tab completion, and `resume` offers the zone names.
+- [x] Barrels and placed shulker boxes as destinations (switches ON): delivery works, lids close again afterwards, and a block above a barrel does not stop the golem.
+- [x] Copper chests as pick-up sources still work, and a golem picks up only from copper chests as in vanilla.
+- [x] Switching "Golems use barrels" / "Golems use shulker boxes" OFF makes golems ignore them again, with no restart.
+- [ ] No mixin errors in the log at startup or while golems work.
+
+## Minecraft 26.4 (Pre-Release 1)
+
+Mod Menu `22.0.0-alpha.7` was built for snapshot 9 (there is no Pre-Release 1 build yet).
+
+- [x] Every item in the snapshot 9 list above passes again on Pre-Release 1, including no mixin errors and Mod Menu loading.
+
+## Minecraft 26.4 (release)
+
+Fabric API is now `0.169.3+26.4` and Mod Menu `22.0.0-rc.1`.
+
+- [ ] Every item in the snapshot 9 list above passes again on 26.4, including no mixin errors and Mod Menu loading.

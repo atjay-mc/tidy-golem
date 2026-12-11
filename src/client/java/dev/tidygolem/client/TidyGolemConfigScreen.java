@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -60,7 +60,7 @@ public class TidyGolemConfigScreen extends Screen {
 			rowY[i] = y;
 			y += compact ? BUTTON_H + COMPACT_GAP : fullHeight[i];
 			final int option = i;
-			Button.Builder toggle = Button.builder(label(option), b -> {
+			Button.Builder<?> toggle = Button.builder(label(option), b -> {
 				on[option] = !on[option];
 				b.setMessage(label(option));
 				refreshActive();
@@ -97,21 +97,18 @@ public class TidyGolemConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-		super.extractBackground(g, mouseX, mouseY, a);
+	public void extractBackground(GuiGraphicsExtractor g) {
+		super.extractBackground(g);
 		boolean menu = minecraft.level == null;
 		Identifier list = menu ? LIST_BACKGROUND : INWORLD_LIST_BACKGROUND;
-		Identifier head = menu ? HEADER_SEPARATOR : INWORLD_HEADER_SEPARATOR;
-		Identifier foot = menu ? FOOTER_SEPARATOR : INWORLD_FOOTER_SEPARATOR;
 		int top = HEADER, bottom = height - FOOTER;
-		g.blit(RenderPipelines.GUI_TEXTURED, list, 0, top, 0.0F, 0.0F, width, bottom - top, 32, 32);
-		g.blit(RenderPipelines.GUI_TEXTURED, head, 0, top - 2, 0.0F, 0.0F, width, 2, 32, 2);
-		g.blit(RenderPipelines.GUI_TEXTURED, foot, 0, bottom, 0.0F, 0.0F, width, 2, 32, 2);
+		g.blit(GuiPipeline.TEXTURED, list, 0, top, 0.0F, 0.0F, width, bottom - top, 32, 32);
+		extractListSeparators(g, 0, top, bottom, width, 2, !menu);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-		super.extractRenderState(g, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		super.extractRenderState(g);
 		g.centeredText(font, title, width / 2, (HEADER - 8) / 2, LABEL);
 		for (int i = 0; i < OPTIONS.length; i++) {
 			boolean dimmed = i > 0 && on[0]; // disabled by vanilla mode

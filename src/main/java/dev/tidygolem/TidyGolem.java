@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 public class TidyGolem implements ModInitializer {
 	@Override
 	public void onInitialize() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> TidyGolemCommand.register(dispatcher, registryAccess));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> TidyGolemCommand.register(dispatcher));
 		ServerLifecycleEvents.SERVER_STARTED.register(TidyGolemZones::load);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TidyGolemZones.unload());
 	}

@@ -1,18 +1,22 @@
 package dev.tidygolem;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.commands.CommandBuildContext;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -38,6 +42,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class TidyGolemCommand {
 	private static final int DEFAULT_RADIUS = 16, MAX_RADIUS = 128;
+	/** Game master permission (what vanilla's Commands.LEVEL_GAMEMASTERS was before 26.4 dropped that constant). */
+	private static final PermissionCheck GAMEMASTER = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
 
 	private TidyGolemCommand() {}
 
@@ -47,36 +53,43 @@ public final class TidyGolemCommand {
 	}
 
 	/** {@code name [radius]} and {@code name item <item> [radius]}, both running the action. */
-	private static LiteralArgumentBuilder<CommandSourceStack> areaCommand(String name, CommandBuildContext buildContext, Action action) {
+	private static LiteralArgumentBuilder<CommandSourceStack> areaCommand(String name, Action action) {
 		return Commands.literal(name)
 			.executes(c -> action.run(c, DEFAULT_RADIUS, null))
-			.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-				.executes(c -> action.run(c, IntegerArgumentType.getInteger(c, "radius"), null)))
-			.then(Commands.literal("item").then(Commands.argument("item", ItemArgument.item(buildContext))
+			.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+				.executes(c -> action.run(c, IntegerArgument.getInteger(c, "radius"), null)))
+			.then(Commands.literal("item").then(Commands.argument("item", ItemArgument.item())
 				.executes(c -> action.run(c, DEFAULT_RADIUS, itemOf(c)))
-				.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-					.executes(c -> action.run(c, IntegerArgumentType.getInteger(c, "radius"), itemOf(c))))));
+				.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+					.executes(c -> action.run(c, IntegerArgument.getInteger(c, "radius"), itemOf(c))))));
 	}
 
 	private static Item itemOf(CommandContext<CommandSourceStack> context) {
 		return ItemArgument.getItem(context, "item").item().value();
 	}
 
-	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
+	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("tidygolem").then(Commands.literal("golem")
-			.then(areaCommand("clear", buildContext, TidyGolemCommand::clear))
-			.then(areaCommand("refresh", buildContext, TidyGolemCommand::refresh).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)))
-			.then(Commands.literal("pause").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+			.then(areaCommand("clear", TidyGolemCommand::clear))
+			.then(areaCommand("refresh", TidyGolemCommand::refresh).requires(Commands.hasPermission(GAMEMASTER)))
+			.then(Commands.literal("pause").requires(Commands.hasPermission(GAMEMASTER))
 				.executes(c -> pause(c, DEFAULT_RADIUS, null))
-				.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_RADIUS))
-					.executes(c -> pause(c, IntegerArgumentType.getInteger(c, "radius"), null))
-					.then(Commands.argument("name", StringArgumentType.word())
-						.executes(c -> pause(c, IntegerArgumentType.getInteger(c, "radius"), StringArgumentType.getString(c, "name"))))))
+				.then(Commands.argument("radius", IntegerArgument.integer(1, MAX_RADIUS))
+					.executes(c -> pause(c, IntegerArgument.getInteger(c, "radius"), null))
+					.then(Commands.argument("name", StringArgument.word())
+						.executes(c -> pause(c, IntegerArgument.getInteger(c, "radius"), StringArgument.getString(c, "name"))))))
 			.then(Commands.literal("zones").executes(TidyGolemCommand::zones))
-			.then(Commands.literal("resume").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(Commands.argument("name", StringArgumentType.word())
-					.suggests((c, b) -> SharedSuggestionProvider.suggest(zoneNames(), b))
-					.executes(c -> resume(c, StringArgumentType.getString(c, "name")))))));
+			.then(Commands.literal("resume").requires(Commands.hasPermission(GAMEMASTER))
+				.then(Commands.argument("name", StringArgument.word())
+					.suggests(SuggestionProviders.serverOnly((server, c, b) -> suggestZones(b)))
+					.executes(c -> resume(c, StringArgument.getString(c, "name")))))));
+	}
+
+	/** Tab completion for resume: the zone names plus "all", filtered by what was typed. 26.4 only accepts custom suggestions registered through SuggestionProviders.serverOnly. */
+	private static CompletableFuture<Suggestions> suggestZones(SuggestionsBuilder builder) {
+		String typed = builder.getRemainingLowerCase();
+		for (String name : zoneNames()) if (name.toLowerCase().startsWith(typed)) builder.suggest(name);
+		return builder.buildFuture();
 	}
 
 	private static List<String> zoneNames() {

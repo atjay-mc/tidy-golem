@@ -7,7 +7,7 @@
 // Special cases:
 //   - no tag yet: the version already in gradle.properties is the first release (tagged as is, no bump)
 //   - HEAD already carries the latest tag: that tagged version is (re)published
-// The "+26.3" Minecraft suffix of the version is kept as is.
+// The "+26.4" Minecraft suffix of the version is kept as is.
 //
 //   node scripts/release.mjs --dry            print the plan, change nothing
 //   node scripts/release.mjs --ci             apply it: bump gradle.properties, update CHANGELOG.md, commit, tag
@@ -36,7 +36,7 @@ if (!dry && !ci && git('status', '--porcelain')) {
 }
 
 let lastTag = '';
-try { lastTag = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*'); } catch { /* no tag yet */ }
+try { lastTag = git('describe', '--tags', '--abbrev=0', '--match', 'v[0-9]*', '--exclude', 'v*-*'); } catch { /* no tag yet */ }
 const head = git('rev-parse', 'HEAD');
 
 // 1) first release: publish the version that is already in gradle.properties

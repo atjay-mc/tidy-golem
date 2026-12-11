@@ -287,7 +287,7 @@ public class TidyGolemMemoryGameTests {
 			TransportItemsBetweenContainers behaviour = TidyGolemGameTests.behaviour();
 			Field target = TransportItemsBetweenContainers.class.getDeclaredField("target");
 			target.setAccessible(true);
-			target.set(behaviour, new TransportItemsBetweenContainers.TransportItemTarget(at, container, null, null));
+			target.set(behaviour, new TransportItemsBetweenContainers.TransportItemTarget(at, null, null)); // the container is passed to each step instead
 			return new Visit(behaviour, container, GlobalPos.of(h.getLevel().dimension(), at));
 		}
 

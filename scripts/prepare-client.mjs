@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Prepares the dev client's run folder before `./gradlew runClient`: no accessibility onboarding screen. (GUI scale 5 is set by the shared dev_util mod, ../dev_util.) Other options in run/options.txt are left alone.
 //   node scripts/prepare-client.mjs           keep the existing worlds in run/saves
-//   node scripts/prepare-client.mjs --fresh   delete run/saves first, so you start with no worlds
+//   node scripts/prepare-client.mjs --fresh   start with no worlds: run/saves is moved to run/saves-backup/<time>, never deleted
 //   node scripts/prepare-client.mjs --new-world [world] --run
-//       duplicates a dev world into run/saves/tw_<minecraft_version> (for example tw_26.3) and then
+//       duplicates a dev world into run/saves/tw_<minecraft_version> (for example tw_26.4) and then
 //       starts the client. A new Minecraft version upgrades a world for good, so the copy is the one to open. The world to
 //       copy is `world` (a folder name in run/saves), or the most recently played one when no name is given. The original is
 //       never touched and an existing copy is never overwritten. The copy has the same name in the world list as its folder. With no world to copy, nothing is created: make a new one in the game.
 //       `--run` starts ./gradlew runClient from here, so a name given after `npm run client:new-world --` reaches this script.
 import { spawnSync } from 'node:child_process';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 
 const dir = 'run';
 const args = process.argv.slice(2);
@@ -83,9 +83,12 @@ function newWorld(requested) {
 }
 
 mkdirSync(dir, { recursive: true });
-if (args.includes('--fresh')) {
-  rmSync(`${dir}/saves`, { recursive: true, force: true });
-  console.log('Deleted run/saves (dev worlds only).');
+if (args.includes('--fresh') && existsSync(`${dir}/saves`)) {
+  // Moved aside, never deleted: the run folder is shared by all branches and git does not track it, so a deleted world is gone for good.
+  const backup = `${dir}/saves-backup/${new Date().toISOString().replace(/[:.]/g, '-')}`;
+  mkdirSync(`${dir}/saves-backup`, { recursive: true });
+  renameSync(`${dir}/saves`, backup);
+  console.log(`Moved run/saves to ${backup}. To get the worlds back, move them into run/saves.`);
 }
 if (args.includes('--new-world')) {
   const name = args.find((a) => !a.startsWith('--'));

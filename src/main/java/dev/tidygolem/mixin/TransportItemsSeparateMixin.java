@@ -57,7 +57,7 @@ public abstract class TransportItemsSeparateMixin {
 			if (chunk == null) continue;
 			for (BlockEntity be : chunk.getBlockEntities().values()) {
 				TransportItemsBetweenContainers.TransportItemTarget candidate = isTargetValidToPick(body, level, be, visited, unreachable, area);
-				if (candidate == null || !candidate.container().isEmpty()) continue;
+				if (candidate == null || !candidate.getBlockEntityContainer(level).isEmpty()) continue;
 				double distance = be.getBlockPos().distToCenterSqr(body.position());
 				if (distance < closestDistance) { closest = candidate; closestDistance = distance; }
 			}

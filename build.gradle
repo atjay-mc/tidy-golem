@@ -63,9 +63,9 @@ fabricApi {
 dependencies {
 	// The shared dev_util mod is added to the run classpath only (and only if ../dev_util exists); it is not part of the released jar.
 	runtimeOnly sourceSets.dev.output
-	clientCompileOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
+	clientCompileOnly("com.terraformersmc:modmenu:22.0.0-rc.1") { transitive = false }
 	// Also load Mod Menu in the dev client (npm run client) so the config screen can be opened and tested
-	clientRuntimeOnly("com.terraformersmc:modmenu:21.0.0") { transitive = false }
+	clientRuntimeOnly("com.terraformersmc:modmenu:22.0.0-rc.1") { transitive = false }
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
