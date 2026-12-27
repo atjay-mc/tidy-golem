@@ -24,13 +24,16 @@ Manual checks the automated tests cannot do (real golem walks, screens, other mo
 
 ## Commits, versions and releases
 CI decides the version and publishes the release; you only write commit messages and push. Do not add co-author lines to commit messages.
-- `.github/workflows/release.yml` runs on every push to `main`: lint, game tests, build (the jar is kept as a workflow artifact). Then it plans a release from the commit messages since the last tag:
+- **One branch per Minecraft version.** `mc-26.3`, `mc-26.4`, `mc-27.1` and so on are the release lines: each has its own `minecraft_version`, version number, tags and `CHANGELOG.md`. `main` only follows the newest version (fast-forward it to the newest `mc-*` branch) and never releases or builds. Keep `main` up to date anyway: GitHub only lets `workflow_dispatch` start a workflow (`modrinth.yml`) whose file is on the default branch. To fix an older version, commit to its branch; to carry the fix to a newer one, cherry-pick or merge it there yourself. Name a branch for a Minecraft snapshot something else (for example `snap-27.1`) so it never publishes a stable release.
+- `.github/workflows/release.yml` runs on every push to an `mc-*` branch: lint, game tests, build (the jar is kept as a workflow artifact). Then it plans a release from the commit messages since the last tag:
   - `feat!:` (or a `BREAKING CHANGE` line in the body) is a **major** release, `feat:` is **minor**, `fix:` / `perf:` / `revert:` is **patch**.
   - `docs:`, `chore:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` alone make **no release**.
-  - A release bumps `gradle.properties`, writes the `CHANGELOG.md` entry, commits `chore(release): vX.Y.Z [skip ci]`, tags it, and publishes a GitHub Release with the jar attached. The Minecraft suffix (`+26.4`) is part of the file name, not of the bump.
+  - A release bumps `gradle.properties`, writes the `CHANGELOG.md` entry, commits `chore(release): vX.Y.Z [skip ci]` to that same branch, tags it with the Minecraft version (`v1.1.0+26.3`), and publishes a GitHub Release with the jar attached (not marked "Latest": several branches release in parallel). The Minecraft suffix (`+26.4`) is part of the file name, not of the bump.
   - With no tag yet, the version already in `gradle.properties` is released as is.
 - Force a bump: Actions > Release > Run workflow > `patch`, `minor` or `major`.
-- `.github/workflows/ci.yml` runs lint, tests and build on pull requests and branches other than `main`.
+- `.github/workflows/modrinth.yml` uploads a GitHub release to Modrinth (Fabric, Fabric API required, Mod Menu optional). It reads the Minecraft version from the jar's name. `release.yml` starts it after every stable release; to upload an existing release by hand, run **Modrinth** from the Actions tab and give the tag. It needs the repo variable `MODRINTH_ID` (the Modrinth project ID) and the secret `MODRINTH_TOKEN`, and is skipped while `MODRINTH_ID` is empty. Alpha and beta builds and `npm run deploy` stay on GitHub only.
+- `.github/workflows/ci.yml` runs lint, tests and build on pull requests and on branches other than `main` and `mc-*`.
+- Without GitHub Actions, run `npm run deploy` on an `mc-*` branch (or `npm run deploy -- alpha` / `beta` on any branch except `main`) with the GitHub CLI signed in. It does the same steps, **pushes** and publishes the release. Add `--dry` to check without committing, tagging, pushing or publishing.
 
 ## How it works
 Seven mixins, all on the server side of the game, plus one command:
