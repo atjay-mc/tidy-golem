@@ -30,7 +30,7 @@ Fabric mod (`dev.tidygolem`): copper golems get tidier. Bundles and shulker boxe
 
 - CI plans releases from commit messages (conventional commits): `feat!:` major, `feat:` minor, `fix:`/`perf:`/`revert:` patch. `docs:`, `chore:`, `ci:`, `test:`, `refactor:`, `style:` and `build:` alone make no release.
 - Never edit `CHANGELOG.md`, the version in `gradle.properties`, or tags by hand. `release.yml` does it.
-- Only `main` auto-releases. Check the memory notes for the current branch before committing, and never commit port or snapshot work to `main`.
+- Releases come from the `mc-<version>` branches (one per Minecraft version), never from `main`, which only follows the newest version. A push to an `mc-*` branch releases that version and uploads it to Modrinth. Details in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 - Commit messages carry no co-author line.
 
 See `../.claude/CLAUDE.md` for the workspace rules (no commands, no self-verifying, ask before commits).
