@@ -11,3 +11,4 @@ node_modules/
 # Local Claude Code / code-review-graph setup (personal, not part of the mod)
 .mcp.json
 .claude/
+CLAUDE.md
